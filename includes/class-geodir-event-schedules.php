@@ -257,137 +257,86 @@ class GeoDir_Event_Schedules {
 
 	public static function get_occurrences( $type = 'year', $start_date = '', $end_date = '', $interval = 1, $limit = '', $repeat_end = '', $repeat_days = array(), $repeat_weeks = array() ) {
 		$dates      = array();
-		$start_time = strtotime( $start_date );
-		$end_time   = strtotime( $repeat_end );
+		$start_time = ! empty( $start_date ) ? strtotime( $start_date ) : false;
+
+		// Nothing to repeat without a valid start date.
+		if ( $start_time === false ) {
+			return $dates;
+		}
+
+		$end_time     = ! empty( $repeat_end ) ? strtotime( $repeat_end ) : false;
+		$has_end      = $end_time !== false && geodir_event_is_date( $repeat_end );
+		$interval     = absint( $interval ) > 0 ? absint( $interval ) : 1; // A zero interval would never move forward.
+		$limit        = absint( $limit );
+		// Keep valid values only, an unknown week day / week would never match.
+		$repeat_days  = array_values( array_intersect( self::parse_repeat_values( $repeat_days ), array( '0', '1', '2', '3', '4', '5', '6' ) ) );
+		$repeat_weeks = array_values( array_intersect( self::parse_repeat_values( $repeat_weeks ), array( '1', '2', '3', '4', '5', 'last' ) ) );
+
+		// No repeat end date & no repeat limit: single occurrence.
+		if ( ! $has_end && $limit < 1 ) {
+			return array( date_i18n( 'Y-m-d', $start_time ) );
+		}
 
 		switch ( $type ) {
 			case 'year': {
-				if ( $repeat_end != '' && geodir_event_is_date( $repeat_end ) ) {
-					for ( $time = $start_time; $time <= $end_time; $time = strtotime( date_i18n( 'Y-m-d', $time ) . '+' . $interval . ' year' ) ) {
-						$year   = date_i18n( 'Y', $time );
-						$month  = date_i18n( 'm', $time );
-						$day    = date_i18n( 'd', $time );
+				$start_year  = (int) date_i18n( 'Y', $start_time );
+				$start_month = (int) date_i18n( 'n', $start_time );
+				$start_day   = (int) date_i18n( 'j', $start_time );
 
-						$date_occurrence = $year . '-' . $month . '-' . $day;
-						$time_occurrence = strtotime( $date_occurrence );
+				for ( $i = 0; $has_end || $i < $limit; $i++ ) {
+					// Always count from the start date, so Feb 29 falls on Feb 28 in non leap years and does not drift to Mar 1.
+					$date_occurrence = self::get_occurrence_date( $start_year + ( $interval * $i ), $start_month, $start_day );
 
-						if ( $time_occurrence <= $end_time ) {
-							$dates[] = $date_occurrence;
-						}
+					if ( $has_end && strtotime( $date_occurrence ) > $end_time ) {
+						break;
 					}
-				} else {
-					$dates[] = date_i18n( 'Y-m-d', $start_time );
 
-					if ( $limit > 0 ) {
-						for ( $i = 1; $i < $limit ; $i++ ) {
-							$every  = $interval * $i;
-							$time   = strtotime( $start_date . '+' . $every . ' year' );
-							$year   = date_i18n( 'Y', $time );
-							$month  = date_i18n( 'm', $time );
-							$day    = date_i18n( 'd', $time );
-
-							$date_occurrence = $year . '-' . $month . '-' . $day;
-
-							$dates[] = $date_occurrence;
-						}
-					}
+					$dates[] = $date_occurrence;
 				}
 			}
 			break;
 			case 'month': {
-				if ( $repeat_end != '' && geodir_event_is_date( $repeat_end ) ) {
-					for ( $time = $start_time; $time <= $end_time; $time = strtotime( date_i18n( 'Y-m-d', $time ) . '+' . $interval . ' month' ) ) {
-						$year   = date_i18n( 'Y', $time );
-						$month  = date_i18n( 'm', $time );
-						$day    = date_i18n( 'd', $time );
-						$date_occurrence = $year . '-' . $month . '-' . $day;
+				$start_year  = (int) date_i18n( 'Y', $start_time );
+				$start_month = (int) date_i18n( 'n', $start_time );
+				$start_day   = (int) date_i18n( 'j', $start_time );
 
-						if ( ! empty( $repeat_days ) || !empty( $repeat_weeks ) ) {
-							$month_days = cal_days_in_month( CAL_GREGORIAN, $month, $year );
+				if ( ! empty( $repeat_days ) || ! empty( $repeat_weeks ) ) {
+					// Step through the months from the 1st day of the month.
+					for ( $i = 0; $i < 1200; $i++ ) {
+						$month_start = self::get_occurrence_date( $start_year, $start_month + ( $interval * $i ), 1 );
 
-							for ( $d = 1; $d <= $month_days; $d++ ) {
-								$recurr_time  = strtotime( $year . '-' . $month . '-' . $d );
-								$week_day     = date_i18n( 'w', $recurr_time );
-								$week_diff    = ( $recurr_time - strtotime( $year . '-' . $month . '-01' ) );
-								$week_num     = $week_diff > 0 ? (int)( $week_diff / ( DAY_IN_SECONDS * 7 ) ) : 0;
-								$is_last_week = ( ( $month_days - $d ) < 7 );
-								$week_num ++;
+						if ( $has_end && strtotime( $month_start ) > $end_time ) {
+							break;
+						}
 
-								if ( $recurr_time >= $start_time && $recurr_time <= $end_time ) {
-									if ( empty( $repeat_days ) && ! empty( $repeat_weeks ) && in_array( $week_num, $repeat_weeks ) ) {
-										$dates[] = date_i18n( 'Y-m-d', $recurr_time );
-									} else if ( ! empty( $repeat_days ) && empty( $repeat_weeks ) && in_array( $week_day, $repeat_days ) ) {
-										$dates[] = date_i18n( 'Y-m-d', $recurr_time );
-									} else if ( ! empty( $repeat_weeks ) && in_array( $week_num, $repeat_weeks ) && ! empty( $repeat_days ) && in_array( $week_day, $repeat_days ) ) {
-										$dates[] = date_i18n( 'Y-m-d', $recurr_time );
-									}
-								}
+						foreach ( self::get_month_rule_dates( $month_start, $repeat_days, $repeat_weeks ) as $date_occurrence ) {
+							$time_occurrence = strtotime( $date_occurrence );
+
+							if ( $time_occurrence < $start_time ) {
+								continue;
 							}
-						} else {
+
+							if ( $has_end && $time_occurrence > $end_time ) {
+								break 2;
+							}
+
 							$dates[] = $date_occurrence;
+
+							if ( ! $has_end && count( $dates ) >= $limit ) {
+								break 2;
+							}
 						}
 					}
 				} else {
-					$dates[] = date_i18n( 'Y-m-d', $start_time );
+					for ( $i = 0; $has_end || $i < $limit; $i++ ) {
+						// Always count from the start date, so the 31st falls on the last day of shorter months and does not drift.
+						$date_occurrence = self::get_occurrence_date( $start_year, $start_month + ( $interval * $i ), $start_day );
 
-					if ( $limit > 0 ) {
-						if ( ! empty( $repeat_days ) || ! empty( $repeat_weeks ) ) {
-							$dates      = array();
-							$days_limit = 0;
-
-							$i = 0;
-							while ( $days_limit <= $limit ) {
-								$time  = strtotime( $start_date . '+' . ( $interval * $i ) . ' month' );
-								$year  = date_i18n( 'Y', $time );
-								$month = date_i18n( 'm', $time );
-
-								$month_days = cal_days_in_month( CAL_GREGORIAN, $month, $year );
-
-								for ( $d = 1; $d <= $month_days; $d++ ) {
-									$recurr_time  = strtotime( $year . '-' . $month . '-' . $d );
-									$week_day     = date_i18n( 'w', $recurr_time );
-									$week_diff    = ( $recurr_time - strtotime( $year . '-' . $month . '-01' ) );
-									$week_num     = $week_diff > 0 ? (int)( $week_diff / ( DAY_IN_SECONDS * 7 ) ) : 0;
-									$is_last_week = ( ( $month_days - $d ) < 7 );
-									$week_num ++;
-
-									if ( $recurr_time >= $start_time && in_array( $week_day, $repeat_days ) ) {
-										$week_date = '';
-
-										if ( empty( $repeat_days ) && ! empty( $repeat_weeks ) && ( in_array( $week_num, $repeat_weeks ) || ( $is_last_week && in_array( 'last', $repeat_weeks ) ) ) ) {
-											$week_date = date_i18n( 'Y-m-d', $recurr_time );
-										} else if ( ! empty( $repeat_days ) && empty( $repeat_weeks ) && in_array( $week_day, $repeat_days ) ) {
-											$week_date = date_i18n( 'Y-m-d', $recurr_time );
-										} else if ( ! empty( $repeat_weeks ) && ( in_array( $week_num, $repeat_weeks ) || ( $is_last_week && in_array( 'last', $repeat_weeks ) ) ) && ! empty( $repeat_days ) && in_array( $week_day, $repeat_days ) ) {
-											$week_date = date_i18n( 'Y-m-d', $recurr_time );
-										}
-										if ( $week_date != '' && ! in_array( $week_date, $dates ) ) {
-											$dates[] = $week_date;
-											$days_limit ++;
-										}
-
-										if ( count( $dates ) == $limit ) {
-											break 2;
-										}
-									}
-								}
-
-								$i ++;
-							}
-
-							$dates = ! empty( $dates ) ? $dates : date_i18n( 'Y-m-d', $start_time );
-						} else {
-							for ( $i = 1; $i < $limit ; $i++ ) {
-								$every   = $interval * $i;
-								$time    = strtotime( $start_date . '+' . $every . ' month' );
-								$year    = date_i18n( 'Y', $time );
-								$month   = date_i18n( 'm', $time );
-								$day     = date_i18n( 'd', $time );
-								$date_occurrence = $year . '-' . $month . '-' . $day;
-								$dates[] = $date_occurrence;
-								$dates   = array_unique( $dates );
-							}
+						if ( $has_end && strtotime( $date_occurrence ) > $end_time ) {
+							break;
 						}
+
+						$dates[] = $date_occurrence;
 					}
 				}
 			}
@@ -454,7 +403,7 @@ class GeoDir_Event_Schedules {
 								$i ++;
 							}
 
-							$dates = ! empty( $dates ) ? $dates : date_i18n( 'Y-m-d', $start_time );
+							$dates = ! empty( $dates ) ? $dates : array( date_i18n( 'Y-m-d', $start_time ) );
 						} else {
 							for ( $i = 1; $i < $limit ; $i++ ) {
 								$every  = $interval * $i;
@@ -512,6 +461,100 @@ class GeoDir_Event_Schedules {
 		}
 
 		return $dates;
+	}
+
+	/**
+	 * Get an occurrence date for the year/month/day, limiting the day to the last day of the month.
+	 *
+	 * Months above 12 roll over to the next year(s), so ( 2026, 14, 31 ) gives 2027-02-28.
+	 *
+	 * @since 2.3.33
+	 *
+	 * @param int $year  Year.
+	 * @param int $month Month, can be above 12.
+	 * @param int $day   Day of month.
+	 * @return string Date as `Y-m-d`.
+	 */
+	public static function get_occurrence_date( $year, $month, $day ) {
+		$year  = (int) $year + (int) floor( ( (int) $month - 1 ) / 12 );
+		$month = ( ( ( (int) $month - 1 ) % 12 ) + 12 ) % 12 + 1;
+		$day   = min( max( 1, (int) $day ), (int) gmdate( 't', gmmktime( 0, 0, 0, $month, 1, $year ) ) );
+
+		return sprintf( '%04d-%02d-%02d', $year, $month, $day );
+	}
+
+	/**
+	 * Get the dates of a month that match the repeat week days & repeat weeks.
+	 *
+	 * Week 1 is day 1-7, week 2 is day 8-14 etc. & "last" is the last 7 days of the month.
+	 * With only week days set every matching week day of the month is used, with only weeks set
+	 * every day of the matching weeks is used & with both set the matching week days of the
+	 * matching weeks are used.
+	 *
+	 * @since 2.3.33
+	 *
+	 * @param string $month_date   Any date ( `Y-m-d` ) in the month.
+	 * @param array  $repeat_days  Week days ( 0 = Sunday to 6 = Saturday ).
+	 * @param array  $repeat_weeks Weeks ( 1 to 5, last ).
+	 * @return array Dates as `Y-m-d`.
+	 */
+	public static function get_month_rule_dates( $month_date, $repeat_days = array(), $repeat_weeks = array() ) {
+		$dates = array();
+		$year  = (int) substr( $month_date, 0, 4 );
+		$month = (int) substr( $month_date, 5, 2 );
+
+		if ( $year < 1 || $month < 1 || $month > 12 ) {
+			return $dates;
+		}
+
+		$month_days = (int) gmdate( 't', gmmktime( 0, 0, 0, $month, 1, $year ) );
+
+		for ( $d = 1; $d <= $month_days; $d++ ) {
+			$week_day     = (string) gmdate( 'w', gmmktime( 0, 0, 0, $month, $d, $year ) );
+			$week_num     = (string) ( (int) floor( ( $d - 1 ) / 7 ) + 1 );
+			$is_last_week = ( $month_days - $d ) < 7;
+
+			$day_match  = empty( $repeat_days ) || in_array( $week_day, $repeat_days, true );
+			$week_match = empty( $repeat_weeks ) || in_array( $week_num, $repeat_weeks, true ) || ( $is_last_week && in_array( 'last', $repeat_weeks, true ) );
+
+			if ( $day_match && $week_match ) {
+				$dates[] = sprintf( '%04d-%02d-%02d', $year, $month, $d );
+			}
+		}
+
+		return $dates;
+	}
+
+	/**
+	 * Parse repeat days / repeat weeks to an array of lowercase strings.
+	 *
+	 * @since 2.3.33
+	 *
+	 * @param array|string $values Array or comma separated values.
+	 * @return array Values.
+	 */
+	public static function parse_repeat_values( $values ) {
+		if ( empty( $values ) && ! ( is_scalar( $values ) && strlen( (string) $values ) ) ) {
+			return array();
+		}
+
+		if ( ! is_array( $values ) ) {
+			$values = is_scalar( $values ) ? explode( ',', (string) $values ) : array();
+		}
+
+		$parsed = array();
+
+		foreach ( $values as $value ) {
+			if ( is_scalar( $value ) ) {
+				$value = strtolower( trim( (string) $value ) );
+
+				if ( $value !== '' ) {
+					$parsed[] = $value;
+				}
+			}
+		}
+
+		return array_values( array_unique( $parsed ) );
 	}
 
 	public static function get_schedule( $schedule_id ) {

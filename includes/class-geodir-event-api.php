@@ -297,8 +297,11 @@ class GeoDir_Event_API {
 
 	public static function event_post_data( $data, $gd_post, $request, $controller ) {
 		if ( isset( $gd_post->event_dates ) ) {
+			$is_protected = post_password_required( $gd_post );
+
 			if ( ! empty( $gd_post->set_schedule_id ) ) {
 				$schedule = GeoDir_Event_Schedules::get_schedule( $gd_post->set_schedule_id );
+
 				if ( ! empty( $schedule ) ) {
 					foreach ( $schedule as $key => $value ) {
 						$gd_post->{$key} = $value;
@@ -306,22 +309,29 @@ class GeoDir_Event_API {
 				}
 			}
 
-			$event_type = geodir_get_option( 'event_hide_past_dates' ) ? 'upcoming' : 'all';
+			$event_type  = geodir_get_option( 'event_hide_past_dates' ) ? 'upcoming' : 'all';
+			$event_dates = geodir_event_maybe_unserialize( $gd_post->event_dates );
 
-			$data['event_dates'] = geodir_event_maybe_unserialize( $gd_post->event_dates );
-
-			if ( is_object( $data['event_dates'] ) ) {
-				$data['event_dates'] = array();
+			if ( is_object( $event_dates ) ) {
+				$event_dates = array();
 			}
 
-			$event_data = self::prepare_schedule_response( $gd_post );
+			if ( $is_protected ) {
+				$event_dates = is_array( $event_dates ) ? array_fill_keys( array_keys( $event_dates ), null ) : '';
+			}
 
-			$schedules 	= GeoDir_Event_Schedules::get_schedules( $gd_post->ID, $event_type );
+			$event_data      = self::prepare_schedule_response( $gd_post );
+			$schedules 	     = $is_protected ? array() : GeoDir_Event_Schedules::get_schedules( $gd_post->ID, $event_type );
 			$event_schedules = array();
-			foreach ( $schedules as $schedule ) {
-				$event_schedules[] = self::prepare_schedule_response( $schedule );
+
+			if ( ! empty( $schedules ) ) {
+				foreach ( $schedules as $schedule ) {
+					$event_schedules[] = self::prepare_schedule_response( $schedule );
+				}
 			}
+
 			$event_data['event_schedules'] = $event_schedules;
+			$data['event_dates']           = $event_dates;
 
 			$data = geodir_array_splice_assoc( $data, ( array_search( 'event_dates', array_keys( $data ) ) + 1 ), 0, $event_data );
 		}
