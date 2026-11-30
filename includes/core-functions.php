@@ -105,13 +105,24 @@ function geodir_event_date_format_php_to_jqueryui( $php_format ) {
 }
 
 function geodir_event_is_date( $date ) {
-	$date = trim( $date );
-	
+	// Arrays/objects throw a TypeError & null is deprecated in trim() on PHP 8+.
+	if ( ! is_scalar( $date ) ) {
+		return false;
+	}
+
+	$date = trim( (string) $date );
+
 	if ( $date == '' || $date == '0000-00-00 00:00:00' || $date == '0000-00-00' ) {
 		return false;
 	}
-	
-	$year = (int)date_i18n( 'Y', strtotime( $date ) );
+
+	$time = strtotime( $date );
+
+	if ( $time === false ) {
+		return false;
+	}
+
+	$year = (int)date_i18n( 'Y', $time );
 	
 	if ( $year > 1970 ) {
 		return true;
@@ -239,26 +250,30 @@ function geodir_event_recurring_pkg( $post ) {
 
 function geodir_event_parse_dates( $dates_input, $array = true ) {
 	$dates = array();
-	
+
 	if ( !empty( $dates_input ) && $dates_input != '' ) {
 		if ( !is_array( $dates_input ) ) {
 			$dates_input = explode( ',', $dates_input );
 		}
-		
+
 		if ( !empty( $dates_input ) ) {
 			foreach ( $dates_input as $date ) {
-				$date = trim( $date );
+				if ( ! is_scalar( $date ) ) {
+					continue;
+				}
+
+				$date = sanitize_text_field( trim( (string) $date ) );
 				if ( $date != '' && geodir_event_is_date( $date ) ) {
 					$dates[] = $date;
 				}
 			}
 		}
 	}
-	
+
 	if ( !$array ) {
 		$dates = implode( ',', $dates );
 	}
-	
+
 	return $dates;
 }
 

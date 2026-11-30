@@ -294,6 +294,7 @@ class GeoDir_Event_Query {
 		}
 
 		$event_type = ! empty( $_REQUEST['etype'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['etype'] ) ) : get_query_var( 'gd_event_type' );
+		$event_type = is_scalar( $event_type ) ? $event_type : '';
 
 		if ( empty( $event_type ) ) {
 			$event_type = ! empty( $date_where ) ? 'all' : geodir_get_option( 'event_default_filter' );
@@ -492,7 +493,7 @@ class GeoDir_Event_Query {
 	 */
 	public static function rest_markers_event_type( $request ) {
 		if ( ! empty( $request['event_type'] ) ) {
-			$event_type = $request['event_type'];
+			$event_type = is_scalar( $request['event_type'] ) ? sanitize_text_field( $request['event_type'] ) : '';
 		} else if ( ! empty( $_REQUEST['event_type'] ) ) {
 			$event_type = sanitize_text_field( wp_unslash( $_REQUEST['event_type'] ) );
 		} else {

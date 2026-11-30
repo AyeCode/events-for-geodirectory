@@ -678,7 +678,7 @@ class GeoDir_Event_Schedules {
 		$time_format		= geodir_event_time_format();
 		$sep_class = $design_style ? 'd-inline-block px-1' : '';
 		$schedule_seperator = apply_filters( 'geodir_event_schedule_start_end_seperator', '<div class="geodir-schedule-sep '.$sep_class.'">-</div>' );
-		$tz_offset			= ! empty( $gd_post->timezone_offset ) ? $gd_post->timezone_offset : geodir_gmt_offset();
+		$tz_offset			= ! empty( $_gd_post ) && is_object( $_gd_post ) && ! empty( $_gd_post->timezone_offset ) ? $_gd_post->timezone_offset : geodir_gmt_offset();
 		$timezone_offset	= apply_filters( 'geodir_event_schedule_timezone_offset', '', $tz_offset, $_gd_post );
 		$tz_offset_html		= '';
 		if ( $timezone_offset ) {
@@ -759,12 +759,15 @@ class GeoDir_Event_Schedules {
 				$html .= '<div class="geodir-schedule' . $class . '"><meta itemprop="startDate" content="' . esc_attr( $meta_startDate . $tz_offset ) . '"><meta itemprop="endDate" content="' . esc_attr( $meta_endDate . $tz_offset ) . '">' . $schedule . '</div>';
 			}
 		}
+
 		if ( ! empty( $html ) ) {
 			$wrap_class = $design_style ? 'd-inline-block' : '';
 			$html = '<div class="geodir-schedules '.$wrap_class.'">' . $html . '</div>';
 			if($design_style && $count > 5){
 				$badge_class = $aui_bs5 ? 'text-bg-primary' : 'badge-primary';
-				$html .= '<button onclick="if(jQuery(this).text()==\'' . __( 'More', 'geodirevents' ) . '\'){jQuery(this).text(\'' . __( 'Less', 'geodirevents' ) . '\')}else{jQuery(this).text(\'' . __( 'More', 'geodirevents' ) . '\')}" class="badge ' . $badge_class . ' d-block mx-auto mt-2" type="button" data-toggle="collapse" data-target=".geodir-schedule.collapse" >' . __( 'More', 'geodirevents' ) . '</button>';
+				$more_text = esc_attr( esc_js( __( 'More', 'geodirevents' ) ) );
+				$less_text = esc_attr( esc_js( __( 'Less', 'geodirevents' ) ) );
+				$html .= '<button onclick="if(jQuery(this).text()==\'' . $more_text . '\'){jQuery(this).text(\'' . $less_text . '\')}else{jQuery(this).text(\'' . $more_text . '\')}" class="badge ' . esc_attr( $badge_class ) . ' d-block mx-auto mt-2" type="button" data-toggle="collapse" data-target=".geodir-schedule.collapse" >' . esc_html__( 'More', 'geodirevents' ) . '</button>';
 			}
 		}
 
@@ -776,6 +779,13 @@ class GeoDir_Event_Schedules {
 		if ( false === $event_type ) {
 			return '1=1 ';
 		}
+
+		// An array/object value ( ex: event_type[]=x ) is not a valid event type and is not a valid array key.
+		if ( ! is_scalar( $event_type ) ) {
+			$event_type = '';
+		}
+
+		$event_type = (string) $event_type;
 
 		if ( $alias === NULL ) {
 			$alias = GEODIR_EVENT_SCHEDULES_TABLE;
@@ -799,7 +809,7 @@ class GeoDir_Event_Schedules {
 		}
 
 		// Set end of the week
-		$day 			 = date( 'l', strtotime( $date ));
+		$day 			 = strtolower( date( 'l', strtotime( $date ) ) ); // Compared with lowercase day names below.
 		$sunday			 = date( 'Y-m-d', strtotime( 'this sunday'));
 		if ( $day == 'sunday' ) {
 			$sunday = $date;

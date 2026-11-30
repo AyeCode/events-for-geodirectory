@@ -79,6 +79,10 @@ class GeoDir_Event_AYI {
 
 		extract( $args, EXTR_SKIP );
 
+		if ( empty( $post ) || empty( $post->ID ) ) {
+			return false;
+		}
+
 		if ( ! $args['is_preview'] && ! geodir_is_page( 'detail' ) ) {
 			return false;
 		}
@@ -188,7 +192,17 @@ class GeoDir_Event_AYI {
 		$post         = geodir_get_post_info( $post_id );
 		$current_date = date_i18n( 'Y-m-d H:i:s', time() );
 		$gde          = ! empty( $gde ) ? $gde : false;
-		$schedule     = GeoDir_Event_Schedules::get_start_schedule( $post->ID );
+		$schedule     = ! empty( $post ) ? GeoDir_Event_Schedules::get_start_schedule( $post->ID ) : false;
+
+		if ( empty( $post ) ) {
+			wp_send_json_error( array( 'message' => __( 'Invalid event.', 'geodirevents' ) ) );
+		}
+
+		if ( empty( $schedule ) ) {
+			// No schedule row, nothing to compare against: show the lists without buttons.
+			self::geodir_ayi_widget_html( $post, false, $gde );
+			wp_die();
+		}
 
 		if ( ! empty( $schedule->all_day ) ) {
 			if ( ! empty( $gde ) ) {
@@ -350,7 +364,7 @@ class GeoDir_Event_AYI {
 			$gde_users = is_array( $users ) ? $users : array();
 
 			if ( ! empty( $gde ) ) {
-				$users = isset( $users[$gde] ) ? $users[$gde] : false;
+				$users = isset( $users[$gde] ) && is_array( $users[$gde] ) ? $users[$gde] : false;
 			}
 
 			if ( is_array( $users ) ) {
@@ -367,6 +381,12 @@ class GeoDir_Event_AYI {
 			update_post_meta( $rsvp_args['post_id'], $rsvp_args['type'], $users );
 
 			$posts = get_user_meta( $current_user->ID, $rsvp_args['type'], true );
+
+			// An empty meta value is an empty string, PHP 7.1+ does not convert it to an array on offset write.
+			if ( ! is_array( $posts ) ) {
+				$posts = array();
+			}
+
 			$gde_posts = $posts;
 
 			if ( ! empty( $gde ) ) {
@@ -392,7 +412,7 @@ class GeoDir_Event_AYI {
 			update_user_meta( $current_user->ID, $rsvp_args['type'], $posts );
 		} else {
 			if ( ! empty( $gde ) ) {
-				if ( isset( $users[$gde][$current_user->ID] ) ) {
+				if ( isset( $users[$gde] ) && is_array( $users[$gde] ) && isset( $users[$gde][$current_user->ID] ) ) {
 					unset( $users[$gde][$current_user->ID] );
 				}
 			} else {
@@ -405,8 +425,12 @@ class GeoDir_Event_AYI {
 
 			$posts = get_user_meta( $current_user->ID, $rsvp_args['type'], true );
 
+			if ( ! is_array( $posts ) ) {
+				$posts = array();
+			}
+
 			if ( ! empty( $gde ) ) {
-				if ( isset( $posts[$rsvp_args['post_id']][$gde] ) ) {
+				if ( isset( $posts[$rsvp_args['post_id']] ) && is_array( $posts[$rsvp_args['post_id']] ) && isset( $posts[$rsvp_args['post_id']][$gde] ) ) {
 					unset( $posts[$rsvp_args['post_id']][$gde] );
 				}
 			} else {
@@ -417,7 +441,7 @@ class GeoDir_Event_AYI {
 
 			update_user_meta( $current_user->ID, $rsvp_args['type'], $posts );
 		}
-		
+
 		if ( ! isset( $rsvp_args['gde'] ) ) {
 			$rsvp_args['gde'] = '';
 		}

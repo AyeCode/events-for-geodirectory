@@ -219,10 +219,16 @@ function geodir_event_get_replacements() {
 		$timezone = $gd_post->timezone_offset;
 	}
 
-	if ( ! empty( $_REQUEST['etype'] ) ) {
-		$event_type_archive = geodir_event_type_title( sanitize_text_field( wp_unslash( $_REQUEST['etype'] ) ) );
+	if ( ! empty( $_REQUEST['etype'] ) && is_scalar( $_REQUEST['etype'] ) ) {
+		$etype = sanitize_text_field( wp_unslash( $_REQUEST['etype'] ) );
+		$event_type_options = geodir_event_filter_options( ! empty( $gd_post->post_type ) ? $gd_post->post_type : 'gd_event' );
+
+		// Only known event types go in the page title / meta, never a raw request value.
+		if ( isset( $event_type_options[ $etype ] ) ) {
+			$event_type_archive = wp_strip_all_tags( geodir_event_type_title( $etype ) );
+		}
 	}
-	
+
 	if ( ! empty( $gd_post ) && is_single() && GeoDir_Post_types::supports( $gd_post->post_type, 'events' ) ) {
 		$date_format = geodir_event_date_format();
 		$time_format = geodir_event_time_format();
@@ -311,7 +317,8 @@ function geodir_event_filter_searched_params( $params = array(), $post_type = ''
 		}
 	}
 
-	$design_style = geodir_design_style();
+	$frontend_title = esc_html( $frontend_title );
+	$design_style   = geodir_design_style();
 
 	$label_class = 'gd-adv-search-label';
 	$sublabel_class = 'gd-adv-search-label-t';
@@ -323,8 +330,8 @@ function geodir_event_filter_searched_params( $params = array(), $post_type = ''
 
 	$event_date = ! empty( $_REQUEST['event_date'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['event_date'] ) ) : '';
 
-	if ( $event_date ) {
-		$params[] = '<label class="' . $label_class . ' gd-adv-search-date gd-adv-search-event_date" data-name="event_date"><i class="fas fa-calendar-alt" aria-hidden="true"></i> <label class="' . $sublabel_class . '">' . $frontend_title . ': </label>' . date_i18n( $geodir_date_format, strtotime( $event_date ) ) . '</label>';
+	if ( $event_date && ( $event_date_time = strtotime( $event_date ) ) ) {
+		$params[] = '<label class="' . esc_attr( $label_class ) . ' gd-adv-search-date gd-adv-search-event_date" data-name="event_date"><i class="fas fa-calendar-alt" aria-hidden="true"></i> <label class="' . esc_attr( $sublabel_class ) . '">' . $frontend_title . ': </label>' . esc_html( date_i18n( $geodir_date_format, $event_date_time ) ) . '</label>';
 	}
 
 	if ( ! empty( $_REQUEST['event_dates'] ) ) {
@@ -366,7 +373,7 @@ function geodir_event_filter_searched_params( $params = array(), $post_type = ''
 		}
 
 		if ( $dates != '' ) {
-			$params[] = '<label class="' . $label_class . ' gd-adv-search-date gd-adv-search-event_dates" ' . $extra_attrs . '><i class="fas fa-times" aria-hidden="true"></i> <label class="' . $sublabel_class . '">' . $frontend_title . ': </label>' . $dates . '</label>';
+			$params[] = '<label class="' . esc_attr( $label_class ) . ' gd-adv-search-date gd-adv-search-event_dates" ' . $extra_attrs . '><i class="fas fa-times" aria-hidden="true"></i> <label class="' . esc_attr( $sublabel_class ) . '">' . $frontend_title . ': </label>' . esc_html( $dates ) . '</label>';
 		}
 	}
 
@@ -521,28 +528,29 @@ function geodir_event_recurring_event_link( $link ) {
 	} else {
 		$event_post = $post;
 	}
-	
+
 	// Check recurring enabled
 	$recurring_pkg = geodir_event_recurring_pkg( $event_post );
-	
+
 	if ( ! $recurring_pkg ) {
 		return $link;
 	}
-	
+
 	if ( ! empty( $event_post->recurring ) && ! empty( $event_post->start_date ) ) {
 		if ( geodir_event_is_date( $event_post->start_date ) && get_permalink() == get_permalink( $event_post->ID ) ) {
 			$current_date = date_i18n( 'Y-m-d', current_time( 'timestamp' ));
 			$current_time = strtotime( $current_date );
-			
+
 			$event_start_time = strtotime( date_i18n( 'Y-m-d', strtotime( $event_post->start_date ) ) );
 			$event_end_time = isset( $event_post->end_date ) && geodir_event_is_date( $event_post->end_date ) ? strtotime( $event_post->end_date ) : 0;
-			
+
 			if ( $event_end_time > $event_start_time && $event_start_time <= $current_time && $event_end_time >= $current_time ) {
-				$link_date = date_i18n( 'Y-m-d', strtotime( $current_time ) );
+				// $current_time is already a timestamp, strtotime() on it returns false.
+				$link_date = $current_date;
 			} else {
 				$link_date = date_i18n( 'Y-m-d', strtotime( $event_post->start_date ) );
 			}
-		
+
 			// recurring event link
 			$link = geodir_getlink( get_permalink( $event_post->ID ), array( 'gde' => $link_date ) );
 		}

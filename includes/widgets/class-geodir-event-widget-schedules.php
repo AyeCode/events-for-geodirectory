@@ -185,6 +185,11 @@ class GeoDir_Event_Widget_Schedules extends WP_Super_Duper {
 		$date_format = apply_filters( 'geodir_event_widget_schedules_date_format', $instance['date_format'], $instance, $this->id_base );
 		$time_format = apply_filters( 'geodir_event_widget_schedules_time_format', $instance['time_format'], $instance, $this->id_base );
 		$template = apply_filters( 'geodir_event_widget_schedules_template', $instance['template'], $instance, $this->id_base );
+
+		// Shortcode attributes are user input.
+		$date_format = is_scalar( $date_format ) ? sanitize_text_field( $date_format ) : '';
+		$time_format = is_scalar( $time_format ) ? sanitize_text_field( $time_format ) : '';
+		$template    = is_scalar( $template ) ? wp_kses_post( $template ) : '';
 		$use_current = apply_filters( 'geodir_event_widget_schedules_use_current', (int) $instance['use_current'] == 1, $instance, $this->id_base );
 		$hide_current = apply_filters( 'geodir_event_widget_schedules_show_current', (int) $instance['hide_current'] == 1, $instance, $this->id_base );
 
@@ -408,6 +413,9 @@ class GeoDir_Event_Widget_Schedules extends WP_Super_Duper {
 		foreach ( $item as $key => $value ) {
 			$content = str_replace( '{' . $key .'}', $value, $content );
 		}
+
+		// The template & date/time formats can come from shortcode attributes, so only allow safe HTML.
+		$content = wp_kses_post( $content );
 
 		$content = apply_filters( 'geodir_event_widget_schedules_parse_template', $content, $item, $schedule, $template, $date_format, $time_format );
 

@@ -250,6 +250,17 @@ class GeoDir_Event_Admin_Import_Export {
 					$event_data['end_times'] = $event_data['endtimes'];
 				}
 
+				// Old/partial data may not have all keys ( "Undefined array key" warnings on PHP 8+ ).
+				$event_data = wp_parse_args(
+					$event_data,
+					array(
+						'repeat_weeks'    => '',
+						'recurring_dates' => '',
+						'start_times'     => '',
+						'end_times'       => '',
+					)
+				);
+
 				$data = array();
 				$data['start_date'] 			= ! empty( $event_data['start_date'] ) ? $event_data['start_date'] : '';
 				$data['end_date'] 				= ! empty( $event_data['end_date'] ) ? $event_data['end_date'] : '';
