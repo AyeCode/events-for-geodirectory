@@ -321,6 +321,12 @@ class GeoDir_Event_API {
 			}
 
 			$event_data      = self::prepare_schedule_response( $gd_post );
+
+			// Don't expose the current schedule date/time of a password protected event either.
+			if ( $is_protected && ! empty( $event_data ) ) {
+				$event_data = array_fill_keys( array_keys( $event_data ), null );
+			}
+
 			$schedules 	     = $is_protected ? array() : GeoDir_Event_Schedules::get_schedules( $gd_post->ID, $event_type );
 			$event_schedules = array();
 

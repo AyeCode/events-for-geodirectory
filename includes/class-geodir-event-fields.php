@@ -1018,8 +1018,8 @@ class GeoDir_Event_Fields {
 				$start_date 			= ! empty( $data['start_date'] ) ? $data['start_date'] : '';
 				$end_date 				= ! empty( $data['end_date'] ) ? $data['end_date'] : '';
 				$all_day 				= ! empty( $data['all_day'] ) ? true : false;
-				$start_time 			= ! $all_day && ! empty( $data['start_time'] ) ? $data['start_time'] : '';
-				$end_time 				= ! $all_day && ! empty( $data['end_time'] ) ? $data['end_time'] : '';
+				$start_time 			= ! $all_day && ! empty( $data['start_time'] ) && is_scalar( $data['start_time'] ) ? sanitize_text_field( $data['start_time'] ) : '';
+				$end_time 				= ! $all_day && ! empty( $data['end_time'] ) && is_scalar( $data['end_time'] ) ? sanitize_text_field( $data['end_time'] ) : '';
 				$repeat_days			= array();
 				$repeat_weeks			= array();
 
@@ -1033,11 +1033,14 @@ class GeoDir_Event_Fields {
 					// week days
 					if ( $repeat_type == 'week' || $repeat_type == 'month' ) {
 						$repeat_days = isset( $data['repeat_days'] ) ? self::parse_array( $data['repeat_days'] ) : $repeat_days;
+						// Week days are 0 ( Sunday ) to 6 ( Saturday ).
+						$repeat_days = array_values( array_intersect( $repeat_days, array( '0', '1', '2', '3', '4', '5', '6' ) ) );
 					}
 
 					// by week
 					if ( $repeat_type == 'month' ) {
 						$repeat_weeks = isset( $data['repeat_weeks'] ) ? self::parse_array( $data['repeat_weeks'] ) : $repeat_weeks;
+						$repeat_weeks = array_values( array_intersect( $repeat_weeks, array( '1', '2', '3', '4', '5', 'last' ) ) );
 					}
 
 					if ( $repeat_type == 'custom' ) {
@@ -1388,23 +1391,31 @@ class GeoDir_Event_Fields {
 	}
 
 	public static function parse_array( $value ) {
-		if ( ! is_array( $value ) && strlen( $value ) < 1 ) {
-			return array();
-		}
-
 		if ( ! is_array( $value ) ) {
-			$value = explode( ',', $value );
+			// strlen( null ) is deprecated & objects can't be used as a string on PHP 8+.
+			if ( ! is_scalar( $value ) || strlen( (string) $value ) < 1 ) {
+				return array();
+			}
+
+			$value = explode( ',', (string) $value );
 		}
 
-		if ( ! empty( $value ) ) {
-			$value = array_map( 'trim', $value );
+		$parsed = array();
+
+		foreach ( $value as $key => $item ) {
+			// Skip nested arrays/objects, trim() throws a TypeError on them.
+			if ( ! is_scalar( $item ) ) {
+				continue;
+			}
+
+			$item = sanitize_text_field( trim( (string) $item ) );
+
+			if ( strlen( $item ) ) {
+				$parsed[ $key ] = $item;
+			}
 		}
 
-		if ( ! empty( $value ) ) {
-			$value = array_filter( $value, 'strlen' );
-		}
-
-		return $value;
+		return $parsed;
 	}
 
 	public static function field_in_main_search_bar( $value, $field, $cf ) {
@@ -1541,7 +1552,7 @@ class GeoDir_Event_Fields {
 						'type'              => 'datepicker',
 						'placeholder'       => $field_label,
 						'class'             => $input_class,
-						'value'             => esc_attr( $event_dates ),
+						'value'             => is_scalar( $event_dates ) ? $event_dates : '', // Escaped by AUI.
 						'extra_attributes'  => $extra_attributes,
 						'form_group_class'  => ( $aui_bs5 ? ' ' : '' ), // Remove bottom margin for BS5
 					)
@@ -1720,7 +1731,7 @@ class GeoDir_Event_Fields {
 						'type'              => 'datepicker',
 						'placeholder'       => $field_label,
 						'class'             => '',
-						'value'             => esc_attr( $event_dates ),
+						'value'             => is_scalar( $event_dates ) ? $event_dates : '', // Escaped by AUI.
 						'extra_attributes'  => $extra_attributes
 					)
 				);
@@ -2045,7 +2056,8 @@ class GeoDir_Event_Fields {
 
 			$format = '';
 			if ( $cf['extra_fields'] != '' ) {
-				$_date_format = maybe_unserialize( $cf['extra_fields'] );
+				// Never allow objects from serialized data.
+				$_date_format = geodir_event_maybe_unserialize( $cf['extra_fields'] );
 
 				if ( ! empty( $_date_format['date_format'] ) ) {
 					$format = $_date_format['date_format'];
