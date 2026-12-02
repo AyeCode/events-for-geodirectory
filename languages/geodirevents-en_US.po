@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Events for GeoDirectory 2.3.35\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 18:32+0530\n"
-"PO-Revision-Date: 2026-12-02 18:32+0530\n"
+"POT-Creation-Date: 2026-12-02 21:00+0530\n"
+"PO-Revision-Date: 2026-12-02 21:00+0530\n"
 "Last-Translator: \n"
 "Language-Team: AyeCode Ltd <contact@ayecode.io>\n"
 "Language: en_US\n"
@@ -1403,97 +1403,97 @@ msgstr ""
 msgid "Show single listing for recurring event?"
 msgstr ""
 
-#: includes/core-functions.php:814
+#: includes/core-functions.php:820
 #, php-format
 msgctxt "Event type filter"
 msgid "All %s"
 msgstr ""
 
-#: includes/core-functions.php:815 templates/bootstrap/loop/filter.php:29
+#: includes/core-functions.php:821 templates/bootstrap/loop/filter.php:29
 msgid "Upcoming"
 msgstr ""
 
-#: includes/core-functions.php:816
+#: includes/core-functions.php:822
 msgid "Ongoing"
 msgstr ""
 
-#: includes/core-functions.php:817
+#: includes/core-functions.php:823
 msgid "Ongoing + Upcoming"
 msgstr ""
 
-#: includes/core-functions.php:818
+#: includes/core-functions.php:824
 msgid "Past"
 msgstr ""
 
-#: includes/core-functions.php:819
+#: includes/core-functions.php:825
 msgid "Today"
 msgstr ""
 
-#: includes/core-functions.php:820
+#: includes/core-functions.php:826
 msgid "Tomorrow"
 msgstr ""
 
-#: includes/core-functions.php:821
+#: includes/core-functions.php:827
 msgid "+7 Days"
 msgstr ""
 
-#: includes/core-functions.php:822
+#: includes/core-functions.php:828
 msgid "+30 Days"
 msgstr ""
 
-#: includes/core-functions.php:823
+#: includes/core-functions.php:829
 msgid "This Weekend"
 msgstr ""
 
-#: includes/core-functions.php:824
+#: includes/core-functions.php:830
 msgid "This Week"
 msgstr ""
 
-#: includes/core-functions.php:825
+#: includes/core-functions.php:831
 msgid "This Month"
 msgstr ""
 
-#: includes/core-functions.php:826 includes/template-functions.php:84
+#: includes/core-functions.php:832 includes/template-functions.php:84
 msgid "Next Month"
 msgstr ""
 
-#: includes/core-functions.php:827
+#: includes/core-functions.php:833
 msgid "Next Week"
 msgstr ""
 
-#: includes/core-functions.php:849
+#: includes/core-functions.php:855
 #, php-format
 msgid "%s AM"
 msgstr ""
 
-#: includes/core-functions.php:850
+#: includes/core-functions.php:856
 #, php-format
 msgid "%s PM"
 msgstr ""
 
-#: includes/core-functions.php:931
+#: includes/core-functions.php:937
 msgid "Handle Past Events"
 msgstr ""
 
-#: includes/core-functions.php:932
+#: includes/core-functions.php:938
 msgid "Run"
 msgstr ""
 
-#: includes/core-functions.php:933
+#: includes/core-functions.php:939
 msgid ""
 "This tool allows to unpublish / remove past events after end date. More "
 "settings are configured at Events CPT > Settings > General > Manage Past "
 "Events."
 msgstr ""
 
-#: includes/core-functions.php:975
+#: includes/core-functions.php:981
 #, php-format
 msgid "%d past item processed."
 msgid_plural "%d past items processed."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/core-functions.php:977
+#: includes/core-functions.php:983
 msgid "No past items found."
 msgstr ""
 
