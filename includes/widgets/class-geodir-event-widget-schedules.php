@@ -342,7 +342,7 @@ class GeoDir_Event_Widget_Schedules extends WP_Super_Duper {
 
 			$row_class = $design_style ? 'list-group-item px-0 py-2' : '';
 			$schedule_row = self::schedule_parse_template( $_schedule, $row, $template, $date_format, $time_format );
-			$timezone_offset = ! empty( $gd_post->timezone_offset ) ? $gd_post->timezone_offset : geodir_gmt_offset();
+			$timezone_offset = ! empty( $gd_post ) && is_object( $gd_post ) ? geodir_event_get_timezone_offset( $gd_post ) : geodir_gmt_offset();
 			$timezone_offset = apply_filters( 'geodir_event_schedule_timezone_offset', '', $timezone_offset, $gd_post );
 			if ( $timezone_offset ) {
 				$format_timezone = $timezone_offset == '+0' ? "" : str_replace( ":00", "", $timezone_offset );

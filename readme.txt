@@ -78,7 +78,7 @@ To report a security vulnerability, please review our [vulnerability disclosure 
 * Recurring event with invalid repeat settings causes an endless loop on save - FIXED
 * Better sanitization and escaping for event schedules widget/shortcode attributes - FIXED/SECURITY
 * Better sanitization of event dates, times and repeat settings before save - FIXED/SECURITY
-* Event schedules ignore the event timezone offset - FIXED
+* Event schedules ignores the event timezone offset - FIXED
 
 = 2.3.34 - 2026-10-14 =
 * BS > Post Title renders html in event title - FIXED
