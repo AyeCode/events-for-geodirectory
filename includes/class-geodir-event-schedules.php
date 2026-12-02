@@ -673,21 +673,21 @@ class GeoDir_Event_Schedules {
 		}
 
 		$design_style       = geodir_design_style();
-		$date_time_format 	= geodir_event_date_time_format();
-		$date_format 		= geodir_event_date_format();
-		$time_format		= geodir_event_time_format();
-		$sep_class = $design_style ? 'd-inline-block px-1' : '';
+		$date_time_format   = geodir_event_date_time_format();
+		$date_format        = geodir_event_date_format();
+		$time_format        = geodir_event_time_format();
+		$sep_class          = $design_style ? 'd-inline-block px-1' : '';
 		$schedule_seperator = apply_filters( 'geodir_event_schedule_start_end_seperator', '<div class="geodir-schedule-sep '.$sep_class.'">-</div>' );
-		$tz_offset			= ! empty( $_gd_post ) && is_object( $_gd_post ) && ! empty( $_gd_post->timezone_offset ) ? $_gd_post->timezone_offset : geodir_gmt_offset();
-		$timezone_offset	= apply_filters( 'geodir_event_schedule_timezone_offset', '', $tz_offset, $_gd_post );
-		$tz_offset_html		= '';
+		$tz_offset          = ! empty( $_gd_post ) && is_object( $_gd_post ) ? geodir_event_get_timezone_offset( $_gd_post ) : geodir_gmt_offset();
+		$timezone_offset    = apply_filters( 'geodir_event_schedule_timezone_offset', '', $tz_offset, $_gd_post );
+		$tz_offset_html     = '';
 		if ( $timezone_offset ) {
 			$format_timezone = $timezone_offset == '+0' ? "" : str_replace( ":00", "", $timezone_offset );
-			$tz_offset_html = '<div class="geodir-tz-offset text-muted d-inline-block ps-1 pl-1">GMT' . $format_timezone . '</div>';
-			$tz_offset_html	= apply_filters( 'geodir_event_schedule_timezone_offset_html', $tz_offset_html, $format_timezone, $timezone_offset, $_gd_post );
+			$tz_offset_html  = '<div class="geodir-tz-offset text-muted d-inline-block ps-1 pl-1">GMT' . $format_timezone . '</div>';
+			$tz_offset_html  = apply_filters( 'geodir_event_schedule_timezone_offset_html', $tz_offset_html, $format_timezone, $timezone_offset, $_gd_post );
 		}
-		$current			= geodir_event_get_gde();
-		$count = 0;
+		$current            = geodir_event_get_gde();
+		$count              = 0;
 
 		$html		= '';
 		foreach ( $schedules as $key => $row ) {
@@ -756,7 +756,7 @@ class GeoDir_Event_Schedules {
 
 				$class = $current == $start_date ? ' geodir-schedule-current' : '';
 				$class .= $count > 5 && $design_style ? ' collapse' : '';
-				$html .= '<div class="geodir-schedule' . $class . '"><meta itemprop="startDate" content="' . esc_attr( $meta_startDate . $tz_offset ) . '"><meta itemprop="endDate" content="' . esc_attr( $meta_endDate . $tz_offset ) . '">' . $schedule . '</div>';
+				$html .= '<div class="geodir-schedule' . $class . '"><meta itemprop="startDate" content="' . esc_attr( $meta_startDate . geodir_event_normalize_tz_offset( $tz_offset ) ) . '"><meta itemprop="endDate" content="' . esc_attr( $meta_endDate . geodir_event_normalize_tz_offset( $tz_offset ) ) . '">' . $schedule . '</div>';
 			}
 		}
 

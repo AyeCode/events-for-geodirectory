@@ -214,10 +214,7 @@ function geodir_event_get_replacements() {
 	$end_time_hi = '';
 	$start_datetime_iso = '';
 	$end_datetime_iso = '';
-	$timezone = geodir_gmt_offset();
-	if ( ! empty( $gd_post->timezone_offset ) ) {
-		$timezone = $gd_post->timezone_offset;
-	}
+	$timezone = ! empty( $gd_post ) && is_object( $gd_post ) ? geodir_event_get_timezone_offset( $gd_post ) : geodir_gmt_offset();
 
 	if ( ! empty( $_REQUEST['etype'] ) && is_scalar( $_REQUEST['etype'] ) ) {
 		$etype = sanitize_text_field( wp_unslash( $_REQUEST['etype'] ) );

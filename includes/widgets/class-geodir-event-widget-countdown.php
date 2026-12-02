@@ -241,15 +241,7 @@ class GeoDir_Event_Widget_Countdown extends WP_Super_Duper {
 
 		$all_day    = ! empty( $schedule->all_day );
 		$start_time = $all_day || empty( $schedule->start_time ) ? '00:00:00' : date( 'H:i:s', strtotime( $schedule->start_time ) );
-
-		$gd_post  = ! empty( $GLOBALS['gd_post'] ) && $GLOBALS['gd_post']->ID == $post_id ? $GLOBALS['gd_post'] : geodir_get_post_info( $post_id );
-		$timezone = geodir_gmt_offset();
-
-		if ( ! empty( $gd_post->timezone_offset ) ) {
-			$timezone = $gd_post->timezone_offset;
-		}
-
-		$timezone = geodir_event_normalize_tz_offset( $timezone );
+		$timezone   = geodir_event_normalize_tz_offset( geodir_event_get_timezone_offset( $post_id ) );
 
 		return $schedule->start_date . 'T' . $start_time . $timezone;
 	}
