@@ -671,8 +671,14 @@ function geodir_event_normalize_tz_offset( $offset ) {
 		return $offset;
 	}
 
+	// Hours & minutes: "+5:30", "-05:00", "+0530" => "+05:30".
 	if ( preg_match( '/^([+-])(\d{1,2}):?(\d{2})$/', $offset, $m ) ) {
 		return sprintf( '%s%02d:%02d', $m[1], (int) $m[2], (int) $m[3] );
+	}
+
+	// Hours only: "+0", "-5", "10" => "+00:00", "-05:00", "+10:00".
+	if ( preg_match( '/^([+-]?)(\d{1,2})$/', $offset, $m ) ) {
+		return sprintf( '%s%02d:00', $m[1] === '-' ? '-' : '+', (int) $m[2] );
 	}
 
 	return $offset;
