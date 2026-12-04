@@ -37,6 +37,7 @@ class GeoDir_Event_Fields {
 		add_filter( 'geodir_cfa_can_delete_field', array( __CLASS__, 'cfa_can_delete_field' ), 10, 2 );
 
 		// Add event form
+		add_filter( 'geodir_filter_geodir_post_custom_fields', array( __CLASS__, 'filter_post_custom_fields' ), 10, 3 );
 		add_filter( 'geodir_before_custom_form_field_recurring', array( __CLASS__, 'input_recurring' ), 10, 3 );
 		add_filter( 'geodir_before_custom_form_field_event_dates', array( __CLASS__, 'input_event_dates' ), 10, 3 );
 
@@ -320,6 +321,93 @@ class GeoDir_Event_Fields {
 			}
 		}
 		return $delete;
+	}
+
+	/**
+	 * Filters the custom fields array.
+	 *
+	 * @since 2.3.36
+	 *
+	 * @param array  $fields     Array of custom fields.
+	 * @param int    $package_id The package ID.
+	 * @param string $post_type  The post type.
+	 *
+	 * @return array Modified array of custom fields.
+	 */
+	public static function filter_post_custom_fields( $fields, $package_id = 0, $post_type = '' ) {
+		if ( empty( $fields ) || ! GeoDir_Post_types::supports( $post_type, 'events' ) ) {
+			return $fields;
+		}
+
+		foreach ( $fields as $key => $field ) {
+			if ( isset( $field['htmlvar_name'] ) && $field['htmlvar_name'] === 'timezone_offset' ) {
+				$fields[ $key ]['option_values'] = self::timezone_offset_option_values( isset( $field['option_values'] ) ? $field['option_values'] : '' );
+
+				break;
+			}
+		}
+
+		return $fields;
+	}
+
+	/**
+	 * Build the timezone offset field options.
+	 *
+	 * Timezone identifiers come first (their offset follows DST), then the
+	 * fixed UTC offsets taken from the field's own options. The result is
+	 * cached for the request because the custom fields filter runs many times.
+	 *
+	 * @since 2.3.36
+	 *
+	 * @param string $option_values Field option values.
+	 * @return string Option values, one "value : label" per line.
+	 */
+	public static function timezone_offset_option_values( $option_values ) {
+		static $cache = array();
+
+		$option_values = (string) $option_values;
+		$cache_key     = md5( $option_values );
+
+		if ( isset( $cache[ $cache_key ] ) ) {
+			return $cache[ $cache_key ];
+		}
+
+		$identifiers = timezone_identifiers_list();
+		$now         = new DateTime( 'now', new DateTimeZone( 'UTC' ) );
+		$lines       = array( 'optgroup : ' . __( 'Time Zone (Auto DST)', 'geodirevents' ) );
+
+		foreach ( $identifiers as $identifier ) {
+			try {
+				$offset = geodir_seconds_to_hhmm( ( new DateTimeZone( $identifier ) )->getOffset( $now ) );
+				$offset = str_replace( ":00", "", $offset );
+			} catch ( Exception $e ) {
+				$offset = '';
+			}
+
+			$lines[] = $identifier . ' : ' . str_replace( '_', ' ', $identifier ) . ( $offset !== '' ? ' (UTC' . $offset . ')' : '' );
+		}
+
+		$lines[] = 'optgroup-close';
+
+		// Fixed offsets. Skip identifiers in case the options were already expanded.
+		$identifiers_lookup = array_flip( $identifiers );
+		$fixed_lines        = array();
+
+		foreach ( (array) geodir_string_to_options( $option_values ) as $option ) {
+			if ( isset( $option['value'] ) && $option['value'] !== '' && empty( $option['optgroup'] ) && ! isset( $identifiers_lookup[ $option['value'] ] ) ) {
+				$fixed_lines[] = $option['value'] . ' : ' . $option['label'];
+			}
+		}
+
+		if ( ! empty( $fixed_lines ) ) {
+			$lines[] = 'optgroup : ' . __( 'UTC Offset (Fixed)', 'geodirevents' );
+			$lines   = array_merge( $lines, $fixed_lines );
+			$lines[] = 'optgroup-close';
+		}
+
+		$cache[ $cache_key ] = implode( "\n", $lines );
+
+		return $cache[ $cache_key ];
 	}
 
 	public static function input_recurring( $post_type, $package_id, $field ) {

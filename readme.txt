@@ -73,6 +73,10 @@ To report a security vulnerability, please review our [vulnerability disclosure 
 
 == Changelog ==
 
+= 2.3.36 - TBD =
+* Use event_reg_fees value in event's schema price offer if available - CHANGED
+* Support timezone identifiers in timezone options - CHANGED
+
 = 2.3.35 - 2026-12-02 =
 * Monthly recurring event repeat end date is now inclusive – FIXED
 * Recurring event with invalid repeat settings causes an endless loop on save - FIXED
