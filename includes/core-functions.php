@@ -345,17 +345,17 @@ function geodir_event_schema( $schema, $post ) {
 
 	$event_schema_types = geodir_event_get_schema_types();
 
-	if ( ! empty( $schema['@type']) && isset( $event_schema_types[ $schema['@type'] ] ) ) {
-		$place = array();
-		$place["@type"] = "Place";
-		$place["name"] = !empty( $schema['name'] )? $schema['name']: '';
-		$place["address"] = !empty( $schema['address'] )? $schema['address']: '';
-		$telephone = !empty( $schema['telephone'] )? $schema['telephone']: '';
+	if ( ! empty( $schema['@type'] ) && isset( $event_schema_types[ $schema['@type'] ] ) ) {
+		$place            = array();
+		$place["@type"]   = "Place";
+		$place["name"]    = ! empty( $schema['name'] ) ? $schema['name']: '';
+		$place["address"] = ! empty( $schema['address'] ) ? $schema['address']: '';
+		$place["geo"]     = ! empty( $schema['geo'] ) ? $schema['geo']: '';
+		$telephone        = ! empty( $schema['telephone'] ) ? $schema['telephone']: '';
+
 		if ( ! empty( $telephone ) ) {
 			$place["telephone"] = $schema['telephone'];
 		}
-
-		$place["geo"] = !empty( $schema['geo'] )? $schema['geo']: '';
 
 		if ( GeoDir_Post_types::supports( $gd_post->post_type, 'events' ) ) {
 			if ( ! empty( $gd_post->recurring ) ) { // Recurring event
@@ -415,7 +415,7 @@ function geodir_event_schema( $schema, $post ) {
 			// set if online event
 			if ( $schema['eventAttendanceMode'] == 'https://schema.org/OnlineEventAttendanceMode' && ! empty( $gd_post->website ) ) {
 				$place["@type"] = "VirtualLocation";
-				$place["url"] = esc_url_raw( $gd_post->website );
+				$place["url"]   = esc_url_raw( $gd_post->website );
 
 				// The properties address & geo are not recognized by Google for an object of type VirtualLocation.
 				if ( isset( $place["address"] ) ) {
@@ -436,6 +436,7 @@ function geodir_event_schema( $schema, $post ) {
 					'moved-online' => 'https://schema.org/EventMovedOnline',
 					'scheduled' => 'https://schema.org/EventScheduled',
 				);
+
 				if ( isset( $event_statuses[ $gd_post->event_status ] ) ) {
 					$schema['eventStatus'] = $event_statuses[ $gd_post->event_status ];
 				}
@@ -491,8 +492,8 @@ function geodir_event_schema( $schema, $post ) {
 
 				if ( ! empty( $author_name ) ) {
 					$performer['name'] = $author_name;
+					$author_url        = get_author_posts_url( $gd_post->post_author );
 
-					$author_url = get_author_posts_url( $gd_post->post_author );
 					if ( ! empty( $author_url ) ) {
 						$performer['url'] = $author_url;
 					}
@@ -500,6 +501,7 @@ function geodir_event_schema( $schema, $post ) {
 			}
 
 			$performer = apply_filters( 'geodir_event_schema_performer', $performer, $gd_post, $schema );
+
 			if ( is_array( $performer ) && ! empty( $performer['name'] ) ) {
 				$schema['performer'] = $performer;
 			}
@@ -554,23 +556,25 @@ function geodir_event_schema( $schema, $post ) {
 			// Fall back to the author posts URL when no organizer URL field is set.
 			if ( ! empty( $organizer['name'] ) && empty( $organizer['url'] ) && apply_filters( 'geodir_event_schema_organizer_use_author_url', true, $gd_post, $schema ) ) {
 				$author_url = get_author_posts_url( $gd_post->post_author );
+
 				if ( ! empty( $author_url ) ) {
 					$organizer['url'] = $author_url;
 				}
 			}
 
 			$organizer = apply_filters( 'geodir_event_schema_organizer', $organizer, $gd_post, $schema );
+
 			if ( is_array( $organizer ) && ! empty( $organizer['name'] ) ) {
 				$schema['organizer'] = $organizer;
 			}
 
 			// Event offers: offers
-			$offers = array();
+			$offers      = array();
+			$offer_price = '';
 
 			// Use an existing price/cost field when available, otherwise treat the event as free.
-			$offer_price_fields = apply_filters( 'geodir_event_schema_offer_price_fields', array( 'event_price', 'eventprice', 'event_cost', 'eventcost', 'price', 'cost', 'ticket_price', 'ticketprice' ), $gd_post, $schema );
+			$offer_price_fields = apply_filters( 'geodir_event_schema_offer_price_fields', array( 'event_reg_fees', 'event_price', 'eventprice', 'event_cost', 'eventcost', 'price', 'cost', 'ticket_price', 'ticketprice' ), $gd_post, $schema );
 
-			$offer_price = '';
 			if ( ! empty( $offer_price_fields ) ) {
 				foreach ( $offer_price_fields as $_field ) {
 					if ( isset( $gd_post->{$_field} ) && $gd_post->{$_field} !== '' ) {
@@ -578,7 +582,7 @@ function geodir_event_schema( $schema, $post ) {
 						$_price = preg_replace( '/[^0-9\.]/', '', (string) $gd_post->{$_field} );
 
 						if ( $_price !== '' && is_numeric( $_price ) ) {
-							$offer_price = $_price;
+							$offer_price = number_format( (float) $_price, 2, '.', '' );
 							break;
 						}
 					}
@@ -599,6 +603,7 @@ function geodir_event_schema( $schema, $post ) {
 			);
 
 			$offers = apply_filters( 'geodir_event_schema_offers', $offers, $gd_post, $schema );
+
 			if ( ! empty( $offers ) ) {
 				$schema['offers'] = $offers;
 			}
@@ -608,22 +613,24 @@ function geodir_event_schema( $schema, $post ) {
 				$schema['url'] = get_permalink( $gd_post->ID );
 			}
 		}
-        $schema['location'] = $place;
 
-        unset($schema['telephone']);
-        unset($schema['address']);
-        unset($schema['geo']);
+		$schema['location'] = $place;
 
-        // Drop empty values that should be objects/arrays when present.
-        if ( empty( $schema['review'] ) ) {
-            unset( $schema['review'] );
-        }
-        if ( empty( $schema['sameAs'] ) ) {
-            unset( $schema['sameAs'] );
-        }
-    }
+		unset( $schema['telephone'] );
+		unset( $schema['address'] );
+		unset( $schema['geo'] );
 
-    return $schema;
+		// Drop empty values that should be objects/arrays when present.
+		if ( empty( $schema['review'] ) ) {
+			unset( $schema['review'] );
+		}
+
+		if ( empty( $schema['sameAs'] ) ) {
+			unset( $schema['sameAs'] );
+		}
+	}
+
+	return $schema;
 }
 
 /**
