@@ -692,6 +692,50 @@ function geodir_event_normalize_tz_offset( $offset ) {
 }
 
 /**
+ * Get the current offset of a timezone identifier.
+ *
+ * @since 2.3.36
+ *
+ * @param string $identifier Timezone identifier like "Europe/London".
+ * @return string|null Offset like "+1" or "+5:30", '' when it can't be worked out,
+ *                     or null when the value isn't a timezone identifier.
+ */
+function geodir_event_timezone_identifier_offset( $identifier ) {
+	static $identifiers = null, $offsets = array();
+
+	if ( isset( $offsets[ $identifier ] ) ) {
+		return $offsets[ $identifier ];
+	}
+
+	// Fixed offsets ("+5:30", "-8", "0") start with a sign or digit: skip the lookup.
+	$first = substr( $identifier, 0, 1 );
+
+	if ( $first === '' || $first === '+' || $first === '-' || ctype_digit( $first ) ) {
+		return null;
+	}
+
+	if ( $identifiers === null ) {
+		// Same list as the field options, so backward compatible names resolve too.
+		$identifiers = array_flip( timezone_identifiers_list( DateTimeZone::ALL_WITH_BC ) );
+	}
+
+	if ( ! isset( $identifiers[ $identifier ] ) ) {
+		return null;
+	}
+
+	try {
+		$offset = geodir_seconds_to_hhmm( ( new DateTimeZone( $identifier ) )->getOffset( new DateTime( 'now', new DateTimeZone( 'UTC' ) ) ) );
+		$offset = str_replace( ':00', '', $offset );
+	} catch ( Exception $e ) {
+		$offset = '';
+	}
+
+	$offsets[ $identifier ] = $offset;
+
+	return $offset;
+}
+
+/**
  * Get the timezone offset of an event post.
  *
  * @since 2.3.35
@@ -727,14 +771,12 @@ function geodir_event_get_timezone_offset( $post ) {
 		}
 	}
 
-	if ( is_string( $timezone_offset ) && ! empty( $timezone_offset ) && in_array( $timezone_offset, timezone_identifiers_list(), true ) ) {
-		$now = new DateTime( 'now', new DateTimeZone( 'UTC' ) );
+	// Timezone identifier (e.g. "Europe/London") => current offset.
+	if ( is_string( $timezone_offset ) && $timezone_offset !== '' ) {
+		$identifier_offset = geodir_event_timezone_identifier_offset( $timezone_offset );
 
-		try {
-			$timezone_offset = geodir_seconds_to_hhmm( ( new DateTimeZone( $timezone_offset ) )->getOffset( $now ) );
-			$timezone_offset = str_replace( ":00", "", $timezone_offset );
-		} catch ( Exception $e ) {
-			$timezone_offset = '';
+		if ( $identifier_offset !== null ) {
+			$timezone_offset = $identifier_offset;
 		}
 	}
 
