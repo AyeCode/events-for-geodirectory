@@ -727,6 +727,17 @@ function geodir_event_get_timezone_offset( $post ) {
 		}
 	}
 
+	if ( is_string( $timezone_offset ) && ! empty( $timezone_offset ) && in_array( $timezone_offset, timezone_identifiers_list(), true ) ) {
+		$now = new DateTime( 'now', new DateTimeZone( 'UTC' ) );
+
+		try {
+			$timezone_offset = geodir_seconds_to_hhmm( ( new DateTimeZone( $timezone_offset ) )->getOffset( $now ) );
+			$timezone_offset = str_replace( ":00", "", $timezone_offset );
+		} catch ( Exception $e ) {
+			$timezone_offset = '';
+		}
+	}
+
 	if ( $timezone_offset === '' ) {
 		$timezone_offset = geodir_gmt_offset();
 	}
