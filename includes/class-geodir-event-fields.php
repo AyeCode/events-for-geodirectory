@@ -29,6 +29,7 @@ class GeoDir_Event_Fields {
 	public static function init() {
 		add_filter( 'geodir_default_custom_fields', array( __CLASS__, 'default_custom_fields' ), 10, 3 );
 		add_filter( 'geodir_custom_fields_predefined', array( __CLASS__, 'predefined_fields' ), 10, 2 );
+		add_filter( 'geodir_custom_field_option_column_length', array( __CLASS__, 'custom_field_column_length' ), 10, 2 );
 
 		// Admin cpt cf settings
 		add_filter( 'geodir_cfa_is_active_event', array( __CLASS__, 'cfa_is_active' ), 10, 4 );
@@ -288,6 +289,24 @@ class GeoDir_Event_Fields {
 		);
 
 		return $custom_fields;
+	}
+
+	/**
+	 * Filter database column length.
+	 *
+	 * @since 2.3.36
+	 *
+	 * @param int|string $length The column length.
+	 * @param object     $field  The custom field.
+	 * @return int|string The column length.
+	 */
+	public static function custom_field_column_length( $length, $field ) {
+		// Timezone offset max length.
+		if ( ! empty( $field->htmlvar_name ) && $field->htmlvar_name === 'timezone_offset' && (int) $length < 50 ) {
+			$length = 50;
+		}
+
+		return $length;
 	}
 
 	public static function cfa_is_active( $content, $_id, $cf, $field ) {

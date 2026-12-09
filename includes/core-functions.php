@@ -376,9 +376,6 @@ function geodir_event_schema( $schema, $post ) {
 			}
 
 			if ( ! empty( $schedule ) ) {
-				$timezone  = geodir_event_get_timezone_offset( $gd_post );
-				// Normalize to a valid ISO 8601 offset (e.g. "-5:00" => "-05:00").
-				$timezone  = geodir_event_normalize_tz_offset( $timezone );
 				$startDate = $schedule->start_date;
 				$endDate   = $schedule->end_date;
 				$startTime = ! empty( $schedule->start_time ) ? date_i18n( 'H:i', strtotime( $schedule->start_time ) ) : '00:00';
@@ -397,8 +394,13 @@ function geodir_event_schema( $schema, $post ) {
 					$endTime = '23:59';
 				}
 
-				$schema['startDate'] = $startDate . 'T' . $startTime . $timezone;
-				$schema['endDate'] = $endDate . 'T' . $endTime . $timezone;
+				// Offsets on the event's own dates (they differ when the event spans a DST change),
+				// normalized to a valid ISO 8601 offset (e.g. "-5:00" => "-05:00").
+				$startTimezone = geodir_event_normalize_tz_offset( geodir_event_get_timezone_offset( $gd_post, $startDate . ' ' . $startTime ) );
+				$endTimezone   = geodir_event_normalize_tz_offset( geodir_event_get_timezone_offset( $gd_post, $endDate . ' ' . $endTime ) );
+
+				$schema['startDate'] = $startDate . 'T' . $startTime . $startTimezone;
+				$schema['endDate'] = $endDate . 'T' . $endTime . $endTimezone;
 			}
 
 			// eventAttendanceMode. If we have an address then its likely not online
@@ -692,19 +694,34 @@ function geodir_event_normalize_tz_offset( $offset ) {
 }
 
 /**
- * Get the current offset of a timezone identifier.
+ * Get the offset of a timezone identifier at a given local date & time.
+ *
+ * The offset of a timezone that observes daylight saving time depends on the
+ * date, so pass the event's own date & time to get the offset in force then.
  *
  * @since 2.3.36
  *
  * @param string $identifier Timezone identifier like "Europe/London".
+ * @param string $datetime   Optional. Local date & time in that timezone, like "2027-07-01 10:00".
+ *                           Default empty to use the current time.
  * @return string|null Offset like "+1" or "+5:30", '' when it can't be worked out,
  *                     or null when the value isn't a timezone identifier.
  */
-function geodir_event_timezone_identifier_offset( $identifier ) {
+function geodir_event_timezone_identifier_offset( $identifier, $datetime = '' ) {
 	static $identifiers = null, $offsets = array();
 
-	if ( isset( $offsets[ $identifier ] ) ) {
-		return $offsets[ $identifier ];
+	$identifier = (string) $identifier;
+	$datetime   = is_string( $datetime ) ? trim( $datetime ) : '';
+
+	// A date without a time is read as midnight, so it never takes the time of the request.
+	if ( $datetime !== '' && preg_match( '/^\d{4}-\d{2}-\d{2}$/', $datetime ) ) {
+		$datetime .= ' 00:00:00';
+	}
+
+	$cache_key = $identifier . '|' . $datetime;
+
+	if ( isset( $offsets[ $cache_key ] ) ) {
+		return $offsets[ $cache_key ];
 	}
 
 	// Fixed offsets ("+5:30", "-8", "0") start with a sign or digit: skip the lookup.
@@ -724,13 +741,23 @@ function geodir_event_timezone_identifier_offset( $identifier ) {
 	}
 
 	try {
-		$offset = geodir_seconds_to_hhmm( ( new DateTimeZone( $identifier ) )->getOffset( new DateTime( 'now', new DateTimeZone( 'UTC' ) ) ) );
+		$timezone = new DateTimeZone( $identifier );
+
+		try {
+			// The local date & time in the event's own timezone, so the offset follows DST on that date.
+			$date = new DateTime( $datetime !== '' ? $datetime : 'now', $timezone );
+		} catch ( Exception $e ) {
+			// Unreadable date: fall back to the current offset.
+			$date = new DateTime( 'now', $timezone );
+		}
+
+		$offset = geodir_seconds_to_hhmm( $timezone->getOffset( $date ) );
 		$offset = str_replace( ':00', '', $offset );
 	} catch ( Exception $e ) {
 		$offset = '';
 	}
 
-	$offsets[ $identifier ] = $offset;
+	$offsets[ $cache_key ] = $offset;
 
 	return $offset;
 }
@@ -740,10 +767,15 @@ function geodir_event_timezone_identifier_offset( $identifier ) {
  *
  * @since 2.3.35
  *
- * @param int|object $post Post ID, WP_Post or GeoDirectory post object.
+ * @since 2.3.36 Added the $datetime parameter.
+ *
+ * @param int|object $post     Post ID, WP_Post or GeoDirectory post object.
+ * @param string     $datetime Optional. The event's local date & time, like "2027-07-01 10:00". When the
+ *                             event uses a timezone identifier the offset in force on that date is returned,
+ *                             so it follows daylight saving time. Default empty to use the current time.
  * @return string Timezone offset like "+5:30". Site GMT offset when the post has none.
  */
-function geodir_event_get_timezone_offset( $post ) {
+function geodir_event_get_timezone_offset( $post, $datetime = '' ) {
 	global $gd_post;
 
 	$timezone_offset = '';
@@ -771,9 +803,9 @@ function geodir_event_get_timezone_offset( $post ) {
 		}
 	}
 
-	// Timezone identifier (e.g. "Europe/London") => current offset.
+	// Timezone identifier (e.g. "Europe/London") => offset on the event's date.
 	if ( is_string( $timezone_offset ) && $timezone_offset !== '' ) {
-		$identifier_offset = geodir_event_timezone_identifier_offset( $timezone_offset );
+		$identifier_offset = geodir_event_timezone_identifier_offset( $timezone_offset, $datetime );
 
 		if ( $identifier_offset !== null ) {
 			$timezone_offset = $identifier_offset;
@@ -788,12 +820,14 @@ function geodir_event_get_timezone_offset( $post ) {
 	 * Filter the event post timezone offset.
 	 *
 	 * @since 2.3.35
+	 * @since 2.3.36 Added the $datetime parameter.
 	 *
 	 * @param string     $timezone_offset Timezone offset.
 	 * @param int        $post_id Post ID.
 	 * @param int|object $post Post ID or post object passed.
+	 * @param string     $datetime The event's local date & time the offset is for, empty for the current time.
 	 */
-	return apply_filters( 'geodir_event_get_timezone_offset', $timezone_offset, $post_id, $post );
+	return apply_filters( 'geodir_event_get_timezone_offset', $timezone_offset, $post_id, $post, $datetime );
 }
 
 /**
