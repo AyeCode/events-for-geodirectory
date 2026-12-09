@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Events for GeoDirectory 2.3.36\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 18:39+0530\n"
+"POT-Creation-Date: 2026-12-09 21:11+0530\n"
 "PO-Revision-Date: 2025-08-07 12:29+0530\n"
 "Last-Translator: AyeCode Ltd <contact@ayecode.io>\n"
 "Language-Team: AyeCode Ltd <contact@ayecode.io>\n"
@@ -21,7 +21,7 @@ msgstr ""
 "X-Generator: Poedit 3.5\n"
 "X-Poedit-SearchPath-0: .\n"
 
-#: includes/admin/admin-functions.php:87 includes/template-functions.php:654
+#: includes/admin/admin-functions.php:87 includes/template-functions.php:657
 msgid "Event Date"
 msgstr ""
 
@@ -66,19 +66,19 @@ msgstr ""
 
 #: includes/admin/class-geodir-event-admin.php:118
 #: includes/admin/class-geodir-event-admin.php:124
-#: includes/class-geodir-event-fields.php:663
+#: includes/class-geodir-event-fields.php:682
 msgid "Start date"
 msgstr ""
 
 #: includes/admin/class-geodir-event-admin.php:300
-#: includes/class-geodir-event-fields.php:660
-#: includes/class-geodir-event-fields.php:949
+#: includes/class-geodir-event-fields.php:679
+#: includes/class-geodir-event-fields.php:968
 msgid "Event start date"
 msgstr ""
 
 #: includes/admin/class-geodir-event-admin.php:301
-#: includes/class-geodir-event-fields.php:679
-#: includes/class-geodir-event-fields.php:954
+#: includes/class-geodir-event-fields.php:698
+#: includes/class-geodir-event-fields.php:973
 msgid "Event end date"
 msgstr ""
 
@@ -91,22 +91,22 @@ msgid "Show recurring schedules for recurring event in SEOPress XML sitemaps."
 msgstr ""
 
 #: includes/admin/dummy-data/standard_events.php:74
-#: includes/template-functions.php:307
+#: includes/template-functions.php:310
 msgid "Event date"
 msgstr ""
 
 #: includes/admin/dummy-data/standard_events.php:86
-#: includes/template-functions.php:664
+#: includes/template-functions.php:667
 msgid "Newest"
 msgstr ""
 
 #: includes/admin/dummy-data/standard_events.php:98
-#: includes/template-functions.php:674
+#: includes/template-functions.php:677
 msgid "Title"
 msgstr ""
 
 #: includes/admin/dummy-data/standard_events.php:110
-#: includes/template-functions.php:684
+#: includes/template-functions.php:687
 msgid "Rating"
 msgstr ""
 
@@ -529,51 +529,51 @@ msgid "Su"
 msgstr ""
 
 #: includes/class-geodir-event-calendar.php:307
-#: includes/class-geodir-event-fields.php:755
-#: includes/class-geodir-event-fields.php:986
+#: includes/class-geodir-event-fields.php:774
+#: includes/class-geodir-event-fields.php:1005
 #: includes/template-functions.php:70
 #: includes/widgets/class-geodir-event-widget-calendar.php:87
 msgid "Mon"
 msgstr ""
 
 #: includes/class-geodir-event-calendar.php:308
-#: includes/class-geodir-event-fields.php:756
-#: includes/class-geodir-event-fields.php:987
+#: includes/class-geodir-event-fields.php:775
+#: includes/class-geodir-event-fields.php:1006
 #: includes/template-functions.php:71
 msgid "Tue"
 msgstr ""
 
 #: includes/class-geodir-event-calendar.php:309
-#: includes/class-geodir-event-fields.php:757
-#: includes/class-geodir-event-fields.php:988
+#: includes/class-geodir-event-fields.php:776
+#: includes/class-geodir-event-fields.php:1007
 #: includes/template-functions.php:72
 msgid "Wed"
 msgstr ""
 
 #: includes/class-geodir-event-calendar.php:310
-#: includes/class-geodir-event-fields.php:758
-#: includes/class-geodir-event-fields.php:989
+#: includes/class-geodir-event-fields.php:777
+#: includes/class-geodir-event-fields.php:1008
 #: includes/template-functions.php:73
 msgid "Thu"
 msgstr ""
 
 #: includes/class-geodir-event-calendar.php:311
-#: includes/class-geodir-event-fields.php:759
-#: includes/class-geodir-event-fields.php:990
+#: includes/class-geodir-event-fields.php:778
+#: includes/class-geodir-event-fields.php:1009
 #: includes/template-functions.php:74
 msgid "Fri"
 msgstr ""
 
 #: includes/class-geodir-event-calendar.php:312
-#: includes/class-geodir-event-fields.php:760
-#: includes/class-geodir-event-fields.php:991
+#: includes/class-geodir-event-fields.php:779
+#: includes/class-geodir-event-fields.php:1010
 #: includes/template-functions.php:75
 msgid "Sat"
 msgstr ""
 
 #: includes/class-geodir-event-calendar.php:313
-#: includes/class-geodir-event-fields.php:761
-#: includes/class-geodir-event-fields.php:992
+#: includes/class-geodir-event-fields.php:780
+#: includes/class-geodir-event-fields.php:1011
 #: includes/template-functions.php:69
 msgid "Sun"
 msgstr ""
@@ -622,69 +622,69 @@ msgstr ""
 msgid "View events on this date"
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:96
-#: includes/class-geodir-event-fields.php:98
-#: includes/class-geodir-event-fields.php:109
+#: includes/class-geodir-event-fields.php:97
+#: includes/class-geodir-event-fields.php:99
+#: includes/class-geodir-event-fields.php:110
 msgid "Recurring Event?"
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:97
+#: includes/class-geodir-event-fields.php:98
 msgid "Tick \"Yes\" for recurring event."
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:102
-#: includes/class-geodir-event-fields.php:458
-#: includes/class-geodir-event-fields.php:468
+#: includes/class-geodir-event-fields.php:103
+#: includes/class-geodir-event-fields.php:477
+#: includes/class-geodir-event-fields.php:487
 msgid "Yes"
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:102
-#: includes/class-geodir-event-fields.php:459
-#: includes/class-geodir-event-fields.php:469
+#: includes/class-geodir-event-fields.php:103
+#: includes/class-geodir-event-fields.php:478
+#: includes/class-geodir-event-fields.php:488
 msgid "No"
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:108
+#: includes/class-geodir-event-fields.php:109
 msgid "Choose a type for an event!"
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:118
-#: includes/class-geodir-event-fields.php:120
-#: includes/class-geodir-event-fields.php:131
+#: includes/class-geodir-event-fields.php:119
+#: includes/class-geodir-event-fields.php:121
+#: includes/class-geodir-event-fields.php:132
 msgid "Event Dates"
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:130
+#: includes/class-geodir-event-fields.php:131
 msgid "Choose dates for an event!"
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:165
+#: includes/class-geodir-event-fields.php:166
 msgid "Event Registration Fees"
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:166
+#: includes/class-geodir-event-fields.php:167
 msgid "Adds a input for a event registration fees."
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:203
+#: includes/class-geodir-event-fields.php:204
 msgid "Event Registration Info"
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:204
+#: includes/class-geodir-event-fields.php:205
 msgid "Adds a input for a event registration description."
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:234
-#: includes/class-geodir-event-fields.php:239
+#: includes/class-geodir-event-fields.php:235
 #: includes/class-geodir-event-fields.php:240
+#: includes/class-geodir-event-fields.php:241
 msgid "Event Disruption"
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:235
+#: includes/class-geodir-event-fields.php:236
 msgid "Adds a input for a event status in-case of disruption."
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:241
+#: includes/class-geodir-event-fields.php:242
 msgid ""
 "If your event has been disrupted please set its status here. If the event "
 "has been postponed to a later date, but the date isn't known yet, set this "
@@ -692,21 +692,21 @@ msgid ""
 "Rescheduled."
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:249
+#: includes/class-geodir-event-fields.php:250
 msgid ""
 "Select Disruption Status/,No Disruption/scheduled,Cancelled/cancelled,"
 "Postponed/postponed,Rescheduled/rescheduled,Moved Online/moved-online"
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:266
+#: includes/class-geodir-event-fields.php:267
 msgid "Timezone Offset"
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:267
+#: includes/class-geodir-event-fields.php:268
 msgid "Timezone offset used for event schema."
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:279
+#: includes/class-geodir-event-fields.php:280
 msgid ""
 "UTC/+0,UTC-12/-12:00,UTC-11:30/-11:30,UTC-11/-11:00,UTC-10:30/-10:30,"
 "UTC-10/-10:00,UTC-9:30/-9:30,UTC-9/-9:00,UTC-8:30/-8:30,UTC-8/-8:00,"
@@ -721,416 +721,416 @@ msgid ""
 "UTC+12:45/+12:45,UTC+13/+13:00,UTC+13:45/+13:45,UTC+14/+14:00"
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:377
+#: includes/class-geodir-event-fields.php:396
 msgid "Time Zone (Auto DST)"
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:403
+#: includes/class-geodir-event-fields.php:422
 msgid "UTC Offset (Fixed)"
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:590
+#: includes/class-geodir-event-fields.php:609
 #: includes/class-geodir-event-manager.php:414
 msgid "Start"
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:590
+#: includes/class-geodir-event-fields.php:609
 #: includes/class-geodir-event-manager.php:414
 msgid "End"
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:593
+#: includes/class-geodir-event-fields.php:612
 #: includes/template-functions.php:17 includes/template-functions.php:260
 msgid "to"
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:666
-#: includes/class-geodir-event-fields.php:951
+#: includes/class-geodir-event-fields.php:685
+#: includes/class-geodir-event-fields.php:970
 msgid "Choose a start date of the event."
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:682
+#: includes/class-geodir-event-fields.php:701
 msgid "End date"
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:685
+#: includes/class-geodir-event-fields.php:704
 msgid "Choose a end date of the event."
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:700
-#: includes/class-geodir-event-fields.php:959
+#: includes/class-geodir-event-fields.php:719
+#: includes/class-geodir-event-fields.php:978
 msgid "Event duration (days)"
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:717
-#: includes/class-geodir-event-fields.php:963
+#: includes/class-geodir-event-fields.php:736
+#: includes/class-geodir-event-fields.php:982
 msgid "Repeats every"
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:721
-#: includes/class-geodir-event-fields.php:969
+#: includes/class-geodir-event-fields.php:740
+#: includes/class-geodir-event-fields.php:988
 msgid "Please select recurring interval"
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:730
-#: includes/class-geodir-event-fields.php:972
+#: includes/class-geodir-event-fields.php:749
+#: includes/class-geodir-event-fields.php:991
 msgid "Repeats"
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:734
-#: includes/class-geodir-event-fields.php:973
-#: includes/class-geodir-event-fields.php:974
+#: includes/class-geodir-event-fields.php:753
+#: includes/class-geodir-event-fields.php:992
+#: includes/class-geodir-event-fields.php:993
 msgid "Select recurring type"
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:735
-#: includes/class-geodir-event-fields.php:975
+#: includes/class-geodir-event-fields.php:754
+#: includes/class-geodir-event-fields.php:994
 #: includes/widgets/class-geodir-event-widget-countdown.php:202
 msgid "Days"
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:736
-#: includes/class-geodir-event-fields.php:976
+#: includes/class-geodir-event-fields.php:755
+#: includes/class-geodir-event-fields.php:995
 msgid "Weeks"
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:737
-#: includes/class-geodir-event-fields.php:977
+#: includes/class-geodir-event-fields.php:756
+#: includes/class-geodir-event-fields.php:996
 msgid "Months"
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:738
-#: includes/class-geodir-event-fields.php:978
+#: includes/class-geodir-event-fields.php:757
+#: includes/class-geodir-event-fields.php:997
 msgid "Years"
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:739
-#: includes/class-geodir-event-fields.php:979
+#: includes/class-geodir-event-fields.php:758
+#: includes/class-geodir-event-fields.php:998
 msgid "Custom"
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:741
-#: includes/class-geodir-event-fields.php:981
+#: includes/class-geodir-event-fields.php:760
+#: includes/class-geodir-event-fields.php:1000
 msgid "Please select recurring type"
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:750
-#: includes/class-geodir-event-fields.php:751
-#: includes/class-geodir-event-fields.php:985
+#: includes/class-geodir-event-fields.php:769
+#: includes/class-geodir-event-fields.php:770
+#: includes/class-geodir-event-fields.php:1004
 msgid "Select days"
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:774
-#: includes/class-geodir-event-fields.php:996
+#: includes/class-geodir-event-fields.php:793
+#: includes/class-geodir-event-fields.php:1015
 msgid "Repeat by"
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:775
-#: includes/class-geodir-event-fields.php:997
+#: includes/class-geodir-event-fields.php:794
+#: includes/class-geodir-event-fields.php:1016
 msgid "Select weeks"
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:779
-#: includes/class-geodir-event-fields.php:998
+#: includes/class-geodir-event-fields.php:798
+#: includes/class-geodir-event-fields.php:1017
 msgid "1st week"
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:780
-#: includes/class-geodir-event-fields.php:999
+#: includes/class-geodir-event-fields.php:799
+#: includes/class-geodir-event-fields.php:1018
 msgid "2nd week"
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:781
-#: includes/class-geodir-event-fields.php:1000
+#: includes/class-geodir-event-fields.php:800
+#: includes/class-geodir-event-fields.php:1019
 msgid "3rd week"
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:782
-#: includes/class-geodir-event-fields.php:1001
+#: includes/class-geodir-event-fields.php:801
+#: includes/class-geodir-event-fields.php:1020
 msgid "4th week"
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:783
-#: includes/class-geodir-event-fields.php:1002
+#: includes/class-geodir-event-fields.php:802
+#: includes/class-geodir-event-fields.php:1021
 msgid "5th week"
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:784
-#: includes/class-geodir-event-fields.php:1003
+#: includes/class-geodir-event-fields.php:803
+#: includes/class-geodir-event-fields.php:1022
 msgid "Last week"
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:797
-#: includes/class-geodir-event-fields.php:1007
+#: includes/class-geodir-event-fields.php:816
+#: includes/class-geodir-event-fields.php:1026
 msgid "Stop Recurring Events"
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:802
+#: includes/class-geodir-event-fields.php:821
 msgid "After a certain number of occurrences"
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:803
+#: includes/class-geodir-event-fields.php:822
 msgid "After a certain date"
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:815
+#: includes/class-geodir-event-fields.php:834
 msgid "How many times should this event occur?"
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:819
+#: includes/class-geodir-event-fields.php:838
 msgid "Set a number of occurrences"
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:821
+#: includes/class-geodir-event-fields.php:840
 msgid "Event will stop recurring after this number of instances."
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:835
+#: includes/class-geodir-event-fields.php:854
 msgid "Recurring end date"
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:838
+#: includes/class-geodir-event-fields.php:857
 msgid "Select a date recurring should stop"
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:841
+#: includes/class-geodir-event-fields.php:860
 msgid "Event will stop recurring after this date."
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:855
-#: includes/class-geodir-event-fields.php:1014
+#: includes/class-geodir-event-fields.php:874
+#: includes/class-geodir-event-fields.php:1033
 msgid "Event Date(s)"
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:858
+#: includes/class-geodir-event-fields.php:877
 msgid "Select one or more custom dates"
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:875
-#: includes/class-geodir-event-fields.php:1047
+#: includes/class-geodir-event-fields.php:894
+#: includes/class-geodir-event-fields.php:1066
 msgid "Tick to set event for all day."
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:876
-#: includes/class-geodir-event-fields.php:1044
+#: includes/class-geodir-event-fields.php:895
+#: includes/class-geodir-event-fields.php:1063
 msgid "All day"
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:884
+#: includes/class-geodir-event-fields.php:903
 msgid "Start time"
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:887
+#: includes/class-geodir-event-fields.php:906
 msgid "Select the event start time"
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:901
+#: includes/class-geodir-event-fields.php:920
 msgid "End time"
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:904
+#: includes/class-geodir-event-fields.php:923
 msgid "Select the event end time"
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:921
-#: includes/class-geodir-event-fields.php:1067
+#: includes/class-geodir-event-fields.php:940
+#: includes/class-geodir-event-fields.php:1086
 msgid "Tick to set separate start and end times for each date."
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:922
-#: includes/class-geodir-event-fields.php:1064
+#: includes/class-geodir-event-fields.php:941
+#: includes/class-geodir-event-fields.php:1083
 msgid "Different Event Times?"
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:975
+#: includes/class-geodir-event-fields.php:994
 msgid "days"
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:976
+#: includes/class-geodir-event-fields.php:995
 msgid "weeks"
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:977
+#: includes/class-geodir-event-fields.php:996
 msgid "months"
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:978
+#: includes/class-geodir-event-fields.php:997
 msgid "years"
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:984
+#: includes/class-geodir-event-fields.php:1003
 msgid "Repeat on"
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:1009
+#: includes/class-geodir-event-fields.php:1028
 msgid "After"
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:1009
+#: includes/class-geodir-event-fields.php:1028
 msgid "occurrences"
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:1009
+#: includes/class-geodir-event-fields.php:1028
 msgid "On"
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:1011
+#: includes/class-geodir-event-fields.php:1030
 msgid "Event will stop recurring after this number of instances / this date."
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:1020
+#: includes/class-geodir-event-fields.php:1039
 msgid "Selected Dates"
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:1039
+#: includes/class-geodir-event-fields.php:1058
 msgid ""
 "Click on each day your event will be held. You may choose more than one "
 "day. Selected dates appear in blue and can be unselected by clicking on "
 "them."
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:1040
+#: includes/class-geodir-event-fields.php:1059
 msgid "Please select at least one event date."
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:1050
+#: includes/class-geodir-event-fields.php:1069
 msgid "Event Time"
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:1052
+#: includes/class-geodir-event-fields.php:1071
 msgid "Starts at"
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:1056
+#: includes/class-geodir-event-fields.php:1075
 msgid "Ends at"
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:1420
+#: includes/class-geodir-event-fields.php:1439
 msgid "Date"
 msgid_plural "Dates"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-geodir-event-fields.php:1597
-#: includes/class-geodir-event-fields.php:1766
+#: includes/class-geodir-event-fields.php:1616
+#: includes/class-geodir-event-fields.php:1785
 #, php-format
 msgid "From: %s"
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:1597
-#: includes/class-geodir-event-fields.php:1766
+#: includes/class-geodir-event-fields.php:1616
+#: includes/class-geodir-event-fields.php:1785
 #, php-format
 msgid "%s Start Date"
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:1598
-#: includes/class-geodir-event-fields.php:1767
+#: includes/class-geodir-event-fields.php:1617
+#: includes/class-geodir-event-fields.php:1786
 #, php-format
 msgid "To: %s"
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:1598
-#: includes/class-geodir-event-fields.php:1767
+#: includes/class-geodir-event-fields.php:1617
+#: includes/class-geodir-event-fields.php:1786
 #, php-format
 msgid "%s End Date"
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:1609
-#: includes/class-geodir-event-fields.php:1682
-#: includes/class-geodir-event-fields.php:1782
-#: includes/class-geodir-event-fields.php:1860
+#: includes/class-geodir-event-fields.php:1628
+#: includes/class-geodir-event-fields.php:1701
+#: includes/class-geodir-event-fields.php:1801
+#: includes/class-geodir-event-fields.php:1879
 #, php-format
 msgid "%s Date"
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:1648
-#: includes/class-geodir-event-fields.php:1764
-#: includes/class-geodir-event-fields.php:1827
+#: includes/class-geodir-event-fields.php:1667
+#: includes/class-geodir-event-fields.php:1783
+#: includes/class-geodir-event-fields.php:1846
 #, php-format
 msgid "%s Dates"
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:1912
+#: includes/class-geodir-event-fields.php:1931
 msgid "Event Start Date"
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:1923
+#: includes/class-geodir-event-fields.php:1942
 msgid "Event Start Time"
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:1934
+#: includes/class-geodir-event-fields.php:1953
 msgid "Event Starts On"
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:1945
+#: includes/class-geodir-event-fields.php:1964
 msgid "Event End Date"
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:1956
+#: includes/class-geodir-event-fields.php:1975
 msgid "Event End Time"
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:1967
+#: includes/class-geodir-event-fields.php:1986
 msgid "Event Ends On"
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:1978
+#: includes/class-geodir-event-fields.php:1997
 msgid "First Schedule Start Date"
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:1989
+#: includes/class-geodir-event-fields.php:2008
 msgid "First Schedule Start Time"
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:2000
+#: includes/class-geodir-event-fields.php:2019
 msgid "First Schedule Starts On"
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:2011
+#: includes/class-geodir-event-fields.php:2030
 msgid "First Schedule End Date"
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:2022
+#: includes/class-geodir-event-fields.php:2041
 msgid "First Schedule End Time"
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:2033
+#: includes/class-geodir-event-fields.php:2052
 msgid "First Schedule Ends On"
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:2044
+#: includes/class-geodir-event-fields.php:2063
 msgid "Last Schedule Start Date"
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:2055
+#: includes/class-geodir-event-fields.php:2074
 msgid "Last Schedule Start Time"
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:2066
+#: includes/class-geodir-event-fields.php:2085
 msgid "Last Schedule Starts On"
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:2077
+#: includes/class-geodir-event-fields.php:2096
 msgid "Last Schedule End Date"
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:2088
+#: includes/class-geodir-event-fields.php:2107
 msgid "Last Schedule End Time"
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:2099
+#: includes/class-geodir-event-fields.php:2118
 msgid "Last Schedule Ends On"
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:2293
+#: includes/class-geodir-event-fields.php:2312
 msgid "is past event (for events only)"
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:2294
+#: includes/class-geodir-event-fields.php:2313
 msgid "is ongoing event (for events only)"
 msgstr ""
 
-#: includes/class-geodir-event-fields.php:2295
+#: includes/class-geodir-event-fields.php:2314
 msgid "is upcoming event (for events only)"
 msgstr ""
 
@@ -1379,16 +1379,16 @@ msgstr ""
 
 #: includes/class-geodir-event-query.php:257
 #: includes/class-geodir-event-query.php:258
-#: includes/template-functions.php:340 includes/template-functions.php:341
+#: includes/template-functions.php:343 includes/template-functions.php:344
 msgid " to "
 msgstr ""
 
-#: includes/class-geodir-event-schedules.php:768
-#: includes/class-geodir-event-schedules.php:770
+#: includes/class-geodir-event-schedules.php:790
+#: includes/class-geodir-event-schedules.php:792
 msgid "More"
 msgstr ""
 
-#: includes/class-geodir-event-schedules.php:769
+#: includes/class-geodir-event-schedules.php:791
 msgid "Less"
 msgstr ""
 
@@ -1413,97 +1413,97 @@ msgstr ""
 msgid "Show single listing for recurring event?"
 msgstr ""
 
-#: includes/core-functions.php:880
+#: includes/core-functions.php:914
 #, php-format
 msgctxt "Event type filter"
 msgid "All %s"
 msgstr ""
 
-#: includes/core-functions.php:881 templates/bootstrap/loop/filter.php:29
+#: includes/core-functions.php:915 templates/bootstrap/loop/filter.php:29
 msgid "Upcoming"
 msgstr ""
 
-#: includes/core-functions.php:882
+#: includes/core-functions.php:916
 msgid "Ongoing"
 msgstr ""
 
-#: includes/core-functions.php:883
+#: includes/core-functions.php:917
 msgid "Ongoing + Upcoming"
 msgstr ""
 
-#: includes/core-functions.php:884
+#: includes/core-functions.php:918
 msgid "Past"
 msgstr ""
 
-#: includes/core-functions.php:885
+#: includes/core-functions.php:919
 msgid "Today"
 msgstr ""
 
-#: includes/core-functions.php:886
+#: includes/core-functions.php:920
 msgid "Tomorrow"
 msgstr ""
 
-#: includes/core-functions.php:887
+#: includes/core-functions.php:921
 msgid "+7 Days"
 msgstr ""
 
-#: includes/core-functions.php:888
+#: includes/core-functions.php:922
 msgid "+30 Days"
 msgstr ""
 
-#: includes/core-functions.php:889
+#: includes/core-functions.php:923
 msgid "This Weekend"
 msgstr ""
 
-#: includes/core-functions.php:890
+#: includes/core-functions.php:924
 msgid "This Week"
 msgstr ""
 
-#: includes/core-functions.php:891
+#: includes/core-functions.php:925
 msgid "This Month"
 msgstr ""
 
-#: includes/core-functions.php:892 includes/template-functions.php:84
+#: includes/core-functions.php:926 includes/template-functions.php:84
 msgid "Next Month"
 msgstr ""
 
-#: includes/core-functions.php:893
+#: includes/core-functions.php:927
 msgid "Next Week"
 msgstr ""
 
-#: includes/core-functions.php:915
+#: includes/core-functions.php:949
 #, php-format
 msgid "%s AM"
 msgstr ""
 
-#: includes/core-functions.php:916
+#: includes/core-functions.php:950
 #, php-format
 msgid "%s PM"
 msgstr ""
 
-#: includes/core-functions.php:997
+#: includes/core-functions.php:1031
 msgid "Handle Past Events"
 msgstr ""
 
-#: includes/core-functions.php:998
+#: includes/core-functions.php:1032
 msgid "Run"
 msgstr ""
 
-#: includes/core-functions.php:999
+#: includes/core-functions.php:1033
 msgid ""
 "This tool allows to unpublish / remove past events after end date. More "
 "settings are configured at Events CPT > Settings > General > Manage Past "
 "Events."
 msgstr ""
 
-#: includes/core-functions.php:1041
+#: includes/core-functions.php:1075
 #, php-format
 msgid "%d past item processed."
 msgid_plural "%d past items processed."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/core-functions.php:1043
+#: includes/core-functions.php:1077
 msgid "No past items found."
 msgstr ""
 
@@ -2096,22 +2096,22 @@ msgstr ""
 msgid "Event Timezone Offset. Eg: %s"
 msgstr ""
 
-#: includes/template-functions.php:362
+#: includes/template-functions.php:365
 #, php-format
 msgid "from %s"
 msgstr ""
 
-#: includes/template-functions.php:364
+#: includes/template-functions.php:367
 #, php-format
 msgid "to %s"
 msgstr ""
 
-#: includes/template-functions.php:366
+#: includes/template-functions.php:369
 #, php-format
 msgid "%s to %s"
 msgstr ""
 
-#: includes/template-functions.php:477 includes/template-functions.php:483
+#: includes/template-functions.php:480 includes/template-functions.php:486
 #, php-format
 msgid "- %s"
 msgstr ""
