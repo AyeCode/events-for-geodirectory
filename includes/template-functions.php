@@ -273,8 +273,11 @@ function geodir_event_get_replacements() {
 			if ( $start_date_ymd == $end_date_ymd && $start_time_hi == $end_time_hi && $start_time_hi == '00:00' ) {
 				$end_time_hi = '23:59:59';
 			}
+			// Offsets on the event's own dates, so they follow DST for timezone identifiers.
+			$timezone = geodir_event_get_timezone_offset( $gd_post, $start_date_ymd . ' ' . $start_time_hi );
+			$end_timezone = geodir_event_get_timezone_offset( $gd_post, $end_date_ymd . ' ' . $end_time_hi );
 			$start_datetime_iso = $start_date_ymd . 'T' . $start_time_hi . $timezone;
-			$end_datetime_iso = $end_date_ymd . 'T' . $end_time_hi . $timezone;
+			$end_datetime_iso = $end_date_ymd . 'T' . $end_time_hi . $end_timezone;
 		}
 	}
 
