@@ -73,6 +73,9 @@ To report a security vulnerability, please review our [vulnerability disclosure 
 
 == Changelog ==
 
+= 2.3.37 - TBD =
+* Event Countdown should use the event date from the recurring event URL when available - CHANGED
+
 = 2.3.36 - 2026-12-09 =
 * Use event_reg_fees value in event's schema price offer if available - CHANGED
 * Support timezone identifiers in timezone options - CHANGED
