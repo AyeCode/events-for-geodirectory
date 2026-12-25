@@ -73,7 +73,7 @@ To report a security vulnerability, please review our [vulnerability disclosure 
 
 == Changelog ==
 
-= 2.3.36 - TBD =
+= 2.3.37 - TBD =
 * Event Countdown should use the event date from the recurring event URL when available - CHANGED
 
 = 2.3.36 - 2026-12-09 =

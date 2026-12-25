@@ -240,12 +240,9 @@ class GeoDir_Event_Widget_Countdown extends WP_Super_Duper {
 
 			// On the event's own page, count down to the recurring date in the URL ( ?gde=YYYY-MM-DD ).
 			if ( is_single() && (int) get_queried_object_id() === (int) $post_id && ( $gde = geodir_event_get_gde() ) ) {
-				$schedule = GeoDir_Event_Schedules::get_upcoming_schedule( $post_id, $gde );
-
-				// The query returns the next date when the event has no schedule on the requested one.
-				if ( ! empty( $schedule ) && $schedule->start_date !== $gde ) {
-					$schedule = false;
-				}
+				// Only a schedule that starts on the requested date.
+				$schedules = GeoDir_Event_Schedules::get_schedules( $post_id, $gde . '|' . $gde, 1, $gde );
+				$schedule  = ! empty( $schedules ) ? $schedules[0] : false;
 			}
 
 			if ( empty( $schedule ) ) {
