@@ -212,7 +212,7 @@ class GeoDir_Event_Post_Type {
 				add_action('init',array('GeoDir_Admin_Install','create_tables'));
 
 				// Run and insert default fields after table created.
-				add_action( 'init', array( 'GeoDir_Event_Admin_Install', 'insert_default_fields' ), 10.1 );
+				add_action( 'init', array( 'GeoDir_Event_Admin_Install', 'insert_default_fields' ), 11 );
 
 				// insert default tabs
 				GeoDir_Admin_Install::insert_default_tabs( $post_type );
